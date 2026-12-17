@@ -1,0 +1,2634 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farias Brito Online</title>
+<style>
+@font-face{font-family:Mulish;src:url('./_nuxt/Mulish-normal-500-latin.WL5YNY-W.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Ubuntu;src:url('./_nuxt/Ubuntu_Sans-normal-300-latin.4elLiOro.woff2') format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Anek;src:url('./_nuxt/Anek_Latin-normal-400-latin.DZcssQ26.woff2') format('woff2');font-weight:400;font-display:swap}
+:root{--green:#12a77f;--green2:#23c99a;--dark:#0b416b;--navy:#093b61;--ink:#343b40;--muted:#78818a;--pale:#f4f6f8;--line:#e8ecef;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#fff;color:var(--ink);font-family:Mulish,Arial,sans-serif;font-size:14px}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.site-header{height:76px;position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);display:flex;align-items:center;padding:0 clamp(20px,4.2vw,58px);border-bottom:1px solid #f1f2f3}
+.header-inner{width:100%;max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;flex:0 0 auto}.brand img{width:84px;height:46px;object-fit:contain}
+.nav{display:flex;align-items:center;gap:30px;margin-left:auto;margin-right:24px;color:#263d4e;font-size:13px;font-weight:500}
+.nav-link{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;padding:12px 0}
+.chevron{font-size:13px;transition:transform .2s}.nav-link:hover{color:var(--green)}
+.nav-dropdown{position:relative}.dropdown-menu{display:none;position:absolute;top:38px;left:-14px;min-width:190px;padding:10px;background:#fff;border-radius:12px;box-shadow:0 10px 30px #17384a20;border:1px solid var(--line)}.dropdown-menu a{display:block;padding:10px 12px;border-radius:8px}.dropdown-menu a:hover{background:#f0faf6;color:var(--green)}.nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{display:block}
+.student-btn{background:var(--green);color:white;padding:12px 19px;border-radius:22px;font-size:12px;font-weight:700;white-space:nowrap;transition:.2s}.student-btn:hover{background:#0a8e6d;transform:translateY(-1px)}
+main{overflow:hidden}.wrap{width:min(100% - 56px,1240px);margin:0 auto}
+.hero{padding:88px 0 72px;background:#fff}.hero-top{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:42px;margin-bottom:30px}.hero h1{font-family:Anek,Ubuntu,sans-serif;font-size:clamp(34px,4.5vw,48px);line-height:1.05;font-weight:400;letter-spacing:-1.4px;margin:0;color:#45484a;max-width:570px}.green-word{color:var(--green)}.hero-intro{font-size:14px;line-height:1.7;color:#747b80;max-width:360px}.hero-media-row{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(210px,.78fr);gap:12px;max-width:900px}.video-poster{height:340px;position:relative;overflow:hidden;border-radius:18px;background:#163a36}.video-poster img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.78)}.video-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(0deg,#061c24a8,transparent 55%)}.play-button{width:58px;height:58px;border:0;border-radius:50%;background:#ffffffd9;color:#147e67;font-size:25px;padding-left:5px;cursor:pointer}.video-controls{position:absolute;bottom:12px;left:16px;right:16px;color:#fff;display:flex;align-items:center;gap:10px;font-size:11px}.video-progress{height:3px;background:#ffffff80;flex:1;border-radius:4px}.video-progress span{display:block;width:25%;height:100%;background:white}.promo-card{border:2px solid #c8d97b;border-radius:19px;overflow:hidden;padding:20px 17px 15px;display:flex;flex-direction:column;justify-content:space-between;min-height:340px;background:#fff;box-shadow:0 4px 16px #163b2c0c}.promo-top{text-align:center}.promo-tag{display:inline-block;font-size:10px;letter-spacing:1.6px;font-weight:800;color:white;background:#91c64d;border-radius:20px;padding:3px 18px}.promo-card h2{font-family:Anek,sans-serif;font-size:29px;line-height:1;color:#277c51;margin:9px 0 3px}.promo-card h2 small{display:block;font-size:12px;letter-spacing:4px;margin-top:5px}.promo-list{list-style:none;padding:0;margin:15px 0;color:#4c5b5a;font-size:12px;line-height:1.55}.promo-list li{padding:4px 0}.promo-list li:before{content:'✓';font-weight:bold;color:var(--green);margin-right:8px}.promo-offer{background:#f3f7f4;border-radius:12px;padding:12px;color:#6a7772;font-size:11px}.promo-offer strong{display:block;font-size:25px;color:#155c4c;margin:4px 0}.promo-action{display:block;text-align:center;background:var(--green);color:white;font-size:12px;font-weight:700;border-radius:24px;padding:12px;margin-top:12px}
+.course-section{padding:24px 0 75px;background:#fff}.section-kicker{font-size:11px;color:#2c6c5e;margin-bottom:16px}.course-heading{display:grid;grid-template-columns:1fr .7fr;gap:36px;align-items:start;margin-bottom:25px}.course-heading h2{font-family:Anek,sans-serif;font-size:36px;line-height:1.08;font-weight:400;letter-spacing:-.8px;color:#3c4144;margin:0;max-width:510px}.course-heading p{font-size:13px;line-height:1.55;color:#7b8388;margin:4px 0 0;max-width:330px}.plan-tabs{display:flex;gap:8px;margin-bottom:14px}.plan-tab{border:0;border-radius:22px;background:#f0f1f2;padding:9px 16px;color:#626b70;font-size:11px;cursor:pointer;transition:.18s}.plan-tab.active{background:var(--green);color:white}.course-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px}.course-card{height:300px;border-radius:17px;overflow:hidden;position:relative;background:#e9edef;color:white;box-shadow:0 3px 12px #162f3815}.course-card img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .3s}.course-card:hover img{transform:scale(1.025)}.course-card:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#00000000 25%,#000000a8 100%)}.discount{position:absolute;z-index:2;top:13px;left:14px;background:#16aa7e;color:#fff;border-radius:18px;padding:6px 11px;font-size:10px}.course-card-content{position:absolute;z-index:3;left:18px;right:15px;bottom:14px}.course-card h3{margin:0 0 4px;font-size:20px;color:white}.course-card p{margin:0;font-size:11px;line-height:1.4;color:#fff}.purchase-row{margin-top:24px;padding-top:11px;border-top:1px solid #ffffff50;display:flex;align-items:center;justify-content:space-between;gap:8px}.price-label{font-size:10px;color:#eee}.price-label strong{display:block;font-size:15px;color:white;margin-top:3px}.buy-btn{border:0;border-radius:22px;background:#fff;color:#175747;font-size:10px;font-weight:700;padding:10px 15px;white-space:nowrap;cursor:pointer}.military-section{padding-top:10px}
+.ecosystem{padding:52px 0 75px;background:white}.section-title{font-family:Anek,sans-serif;font-size:36px;line-height:1.12;font-weight:400;color:#41474a;text-align:center;margin:0 auto 14px}.section-subtitle{text-align:center;font-size:12px;color:#879096;margin:0 auto 32px;max-width:620px;line-height:1.6}.feature-top{display:grid;grid-template-columns:1fr 1fr;gap:14px}.feature-bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}.feature-card{min-height:230px;border-radius:22px;padding:28px 25px;background:#f0f3f7;color:#39444a;overflow:hidden}.feature-card.green{background:linear-gradient(135deg,#a7ed9b,#18a77d);color:white}.feature-card h3{font-family:Anek,sans-serif;font-size:23px;line-height:1.18;font-weight:400;margin:0 0 15px;max-width:280px}.feature-card p{font-size:11px;line-height:1.6;margin:0;max-width:300px}.feature-card.small{min-height:245px;padding:24px 22px}.feature-icons{display:flex;gap:8px;margin-top:18px}.feature-icons span{width:43px;height:43px;border-radius:50%;background:#20bd92;color:white;display:grid;place-items:center;font-size:18px}
+.results{padding:40px 0;background:linear-gradient(110deg,#168965,#27b987);color:white}.results h2{font-family:Anek,sans-serif;font-size:30px;line-height:1.1;font-weight:400;text-align:center;margin:0 0 7px}.results-intro{text-align:center;color:#d8f5eb;font-size:12px;line-height:1.5;margin:0 auto 28px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric{min-height:138px;border:1px solid #ffffff4d;background:#ffffff14;border-radius:16px;text-align:center;padding:18px 10px}.metric-icon{font-size:25px;display:block;margin-bottom:7px}.metric strong{display:block;font-family:Anek,sans-serif;font-size:23px;line-height:1.1}.metric p{font-size:10px;line-height:1.4;color:#e1f8ef;margin:6px 0 0}
+.free-section{padding:74px 0 80px;background:#fff}.free-label{text-align:center;font-size:12px;color:#195f4e;margin-bottom:25px}.free-section .section-title{font-size:31px;margin-bottom:12px}.free-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:680px;margin:30px auto 0}.free-card{min-height:300px;border-radius:21px;padding:25px;color:#fff;background:linear-gradient(145deg,#8ee18b,#14a47e);display:flex;flex-direction:column}.free-card:nth-child(2){background:linear-gradient(145deg,#b6ed8e,#086b50)}.free-tag{align-self:flex-start;background:#ffffff35;border-radius:20px;padding:7px 12px;font-size:10px;margin-bottom:16px}.free-card h3{font-family:Anek,sans-serif;font-size:28px;line-height:1.02;margin:0 0 13px;font-weight:400}.free-card p{font-size:11px;line-height:1.55;margin:0;max-width:350px}.free-bottom{margin-top:auto;border-top:1px solid #ffffff70;padding-top:13px;display:flex;align-items:center;justify-content:space-between;font-weight:700}.free-bottom a{background:white;color:#24755b;border-radius:22px;padding:10px 15px;font-size:10px}
+.testimonials{padding:56px 0 72px;background:#fff}.testimonials .section-title{font-size:32px;max-width:540px;margin-bottom:35px}.testimonial-viewport{overflow:hidden}.testimonial-track{display:flex;gap:14px;transition:transform .6s ease;will-change:transform}.testimonial-card{flex:0 0 calc(50% - 7px);min-height:245px;border-radius:18px;padding:25px;background:#f4f5f6;color:#5e666a;display:flex;flex-direction:column}.quote-mark{font-family:Georgia,serif;color:#20a77e;font-size:30px;line-height:.7;margin-bottom:12px}.testimonial-course{font-size:11px;color:#5e666a;margin-bottom:10px}.testimonial-copy{font-size:11px;line-height:1.55;margin:0}.read-more{border:0;padding:7px 0;background:none;text-align:left;color:#4f5c61;font-size:10px;cursor:pointer}.testimonial-person{display:flex;align-items:center;gap:9px;margin-top:auto;padding-top:14px}.testimonial-person img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#d8e3dd}.testimonial-person strong{font-size:10px;color:#4b565b}.testimonial-controls{display:none;justify-content:flex-end;gap:8px;margin-top:15px}.testimonial-controls button{border:1px solid var(--line);border-radius:50%;width:32px;height:32px;background:white;color:var(--dark);cursor:pointer}
+.faq-section{padding:48px 0 82px;background:#fff}.faq-section h2{font-family:Anek,sans-serif;font-weight:400;font-size:33px;color:#252a2d;text-align:center;margin:0 0 22px}.faq-tabs{display:flex;justify-content:center;gap:4px;background:#f1f2f3;border-radius:25px;padding:4px;width:max-content;max-width:100%;margin:0 auto 18px}.faq-tab{border:0;background:transparent;border-radius:22px;padding:10px 16px;color:#647078;font-size:10px;white-space:nowrap;cursor:pointer}.faq-tab.active{background:var(--green);color:#fff}.faq-list{width:min(100%,320px);margin:0 auto}.faq-item{border:1px solid #e7eaec;border-radius:12px;margin-bottom:9px;overflow:hidden;background:#fff}.faq-question{width:100%;border:0;background:white;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px 15px;color:#424c51;font-size:11px;cursor:pointer}.faq-question:after{content:'⌄';font-size:18px;color:#637078;transition:transform .2s}.faq-item.open .faq-question:after{transform:rotate(180deg)}.faq-answer{display:none;padding:0 15px 16px;color:#68747a;font-size:11px;line-height:1.6}.faq-item.open .faq-answer{display:block}
+.site-footer{padding:24px 0 30px;background:#fff}.footer-panel{background:#f4f6f7;border-radius:23px;padding:36px 26px 22px}.footer-main{display:grid;grid-template-columns:1.5fr .8fr .9fr;gap:35px;padding-bottom:28px}.footer-brand img{width:76px;height:42px;object-fit:contain;margin-bottom:12px}.footer-brand p{font-size:10px;line-height:1.7;color:#48545b;max-width:290px}.footer-col h3{font-size:13px;color:#303b42;margin:5px 0 13px}.footer-col a{display:block;color:#56616a;font-size:10px;margin:0 0 11px}.footer-bottom{border-top:1px solid #e2e6e8;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:#48545b;font-size:10px}.legal-links{display:flex;gap:24px;flex-wrap:wrap}.socials{display:flex;gap:14px;font-weight:700}.socials a{font-size:13px;color:#263d48}
+.whatsapp-float{position:fixed;z-index:40;right:18px;bottom:22px;width:52px;height:52px;border-radius:50%;background:#078b26;display:grid;place-items:center;box-shadow:0 3px 12px #0002}.whatsapp-float svg{width:27px;height:27px;fill:white}
+@media(max-width:800px){.nav{gap:18px;margin-right:12px}.hero{padding-top:55px}.hero-top{gap:24px}.hero-media-row{max-width:100%}.course-heading{gap:20px}.course-heading h2{font-size:32px}.course-cards{max-width:100%}.wrap{width:calc(100% - 48px)}}
+@media(max-width:620px){.site-header{height:68px;padding:0 17px}.brand img{width:75px}.nav{gap:13px;margin-right:0}.nav-link{font-size:11px}.nav-link.materials{display:none}.student-btn{padding:10px 13px;font-size:10px}.wrap{width:calc(100% - 36px)}.hero{padding:42px 0 50px}.hero-top{grid-template-columns:1fr;gap:15px;margin-bottom:22px}.hero h1{font-size:35px;max-width:420px}.hero-intro{font-size:12px}.hero-media-row{grid-template-columns:1fr;gap:12px}.video-poster{height:230px}.promo-card{min-height:285px}.course-section{padding:12px 0 50px}.course-heading{grid-template-columns:1fr;gap:9px;margin-bottom:18px}.course-heading h2{font-size:32px}.course-heading p{font-size:12px}.course-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.course-card{height:255px}.course-card h3{font-size:16px}.course-card-content{left:12px;right:10px;bottom:11px}.purchase-row{margin-top:16px;display:block}.buy-btn{margin-top:8px}.plan-tab{padding:8px 13px}.ecosystem{padding:38px 0 52px}.section-title{font-size:30px}.feature-top,.feature-bottom{grid-template-columns:1fr;gap:10px}.feature-card,.feature-card.small{min-height:190px;padding:23px}.results{padding:34px 0}.results h2{font-size:26px}.metrics{grid-template-columns:repeat(2,1fr)}.metric{min-height:125px}.free-section{padding:52px 0}.free-section .section-title{font-size:27px}.free-cards{grid-template-columns:1fr}.free-card{min-height:260px}.testimonials{padding:40px 0 52px}.testimonials .section-title{font-size:28px}.testimonial-card{flex-basis:85%;min-height:230px}.faq-section{padding:42px 0 58px}.faq-section h2{font-size:29px}.faq-tabs{width:100%;justify-content:center}.faq-tab{padding:9px 10px;font-size:9px}.footer-panel{padding:25px 20px 18px}.footer-main{grid-template-columns:1fr 1fr;gap:22px}.footer-brand{grid-column:1/-1}.footer-bottom{align-items:flex-start;flex-direction:column;gap:13px}.legal-links{gap:14px}}
+@media(max-width:390px){.course-card{height:230px}.course-card p{font-size:10px}.purchase-row{padding-top:8px}.price-label strong{font-size:13px}.buy-btn{font-size:9px;padding:8px 11px}.nav{gap:8px}.student-btn{padding:9px 10px}}
+
+/* AJUSTES DE FIDELIDADE VISUAL */
+.site-header{transition:transform .24s ease}
+.site-header.header-hidden{transform:translateY(-110%)}
+.nav-dropdown{position:relative}
+.nav-dropdown .dropdown-menu.mega-menu{display:none;top:48px;left:50%;transform:translateX(-50%);width:min(860px,calc(100vw - 32px));min-width:0;padding:28px 32px;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;border:1px solid #e8ecef;border-radius:18px;box-shadow:0 18px 50px #17384a25;white-space:normal}
+.nav-dropdown:hover .dropdown-menu.mega-menu,.nav-dropdown:focus-within .dropdown-menu.mega-menu,.nav-dropdown.menu-open .dropdown-menu.mega-menu{display:grid}
+.mega-column{min-width:0}
+.mega-heading{display:block;margin:0 0 14px;color:#8b969b;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.mega-column a{display:block!important;padding:7px 0!important;margin:0 0 4px;font-size:16px!important;font-weight:700;color:#303b42;border-radius:0!important}
+.mega-column a:hover{color:var(--green)!important;background:transparent!important}
+.mega-column p{margin:0 0 12px;color:#7b858b;font-size:11px;line-height:1.45}
+.hero-media-row{max-width:100%;grid-template-columns:minmax(0,1.55fr) minmax(240px,.78fr)}
+.video-poster{height:clamp(300px,34vw,460px);background:#163a36}
+.video-poster img{object-position:center;filter:brightness(.9)}
+.video-overlay{background:linear-gradient(0deg,#061c2440,transparent 45%);flex-direction:column;gap:10px}
+.play-button{display:grid;place-items:center;text-decoration:none;padding:0;box-shadow:0 3px 18px #0003}
+.video-hint{color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 4px #0009}
+.video-controls{display:none}
+.promo-card{padding:18px 17px 16px;gap:12px;min-height:0;border-width:1.5px}
+.promo-headline{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.promo-tag{font-size:9px;letter-spacing:2px;padding:5px 15px}
+.promo-discount{font-size:12px;font-weight:800;color:#88bd38}
+.promo-card h2{font-size:30px;margin:8px 0 0;text-align:center}
+.promo-card h2 small{font-size:12px}
+.promo-list{margin:3px 0 0;font-size:11px;line-height:1.4}
+.promo-list li{display:flex;align-items:center;gap:8px;padding:5px 0}
+.promo-list li:before{content:'✓';margin:0;color:var(--green);font-weight:900}
+.promo-price{background:#f3f7f4;border-radius:13px;padding:12px 13px;color:#718078;font-size:10px;line-height:1.45}
+.promo-price strong{display:block;color:#155c4c;font-size:27px;line-height:1.15;margin:3px 0}
+.promo-price .cash{display:block;color:#45685d;font-size:11px}
+.promo-action{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 14px;margin-top:10px}
+.bag-svg{width:16px;height:16px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.course-cards{max-width:100%;gap:12px}
+.course-card{height:350px}
+.course-card-content{left:20px;right:18px;bottom:17px}
+.course-card h3{font-size:22px;font-weight:800}
+.course-card p{font-size:12px}
+.purchase-row{margin-top:16px;padding-top:12px;align-items:center}
+.price-label{font-size:10px;line-height:1.45;color:#f0f3f2}
+.price-label .old-price{display:block;color:#e7e7e7;text-decoration:line-through;font-size:10px}
+.price-label strong{font-size:17px;margin:2px 0;color:#fff}
+.price-label .cash-price{display:block;color:#f1f4f3;font-size:10px}
+.buy-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 13px;font-size:10px}
+.buy-btn .bag-svg{width:14px;height:14px}
+.feature-card{position:relative}
+.feature-card.green{color:#fff}
+.feature-card.green .green-word{color:#fff}
+.feature-stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.feature-stat{min-width:0;min-height:105px;padding:13px 11px;border:1px solid #ffffff55;background:#ffffff24;border-radius:14px}
+.feature-stat-icon{display:grid;place-items:center;width:30px;height:30px;margin:0 auto 9px;border-radius:50%;background:#1aa8dc;color:#fff}
+.feature-stat-icon svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+.feature-stat p{font-size:10px;line-height:1.45;text-align:center;color:#f5fff9;margin:0;max-width:none}
+.platform-card{display:flex;align-items:center;gap:12px}
+.platform-card .platform-copy{flex:1;min-width:0}
+.platform-card .platform-preview{width:34%;max-width:165px;height:auto;max-height:175px;object-fit:contain;object-position:center;border-radius:9px;box-shadow:0 6px 18px #102f421c}
+.teacher-row{display:flex;align-items:center;gap:9px;margin-top:17px}
+.teacher-row img{width:43px;height:43px;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#dce6e2}
+.teacher-row img:first-child{opacity:.45}
+.metrics{gap:12px}
+.metric{padding:17px 10px;min-height:148px}
+.metric-icon{width:42px;height:42px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;background:#ffffff20;color:#fff}
+.metric-icon svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.metric strong{font-weight:800;font-size:24px}
+.metric p{font-size:11px;font-weight:500}
+.testimonial-viewport{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.testimonial-viewport.is-dragging{cursor:grabbing}
+.testimonial-card{min-height:245px}
+.quote-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e4f5ee;font-size:25px;line-height:1}
+.testimonial-copy{user-select:text;-webkit-user-select:text}
+.faq-question:focus-visible,.faq-tab:focus-visible,.nav-link:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.footer-bottom{display:grid;grid-template-columns:1.2fr 1fr auto;align-items:center}
+.legal-links{justify-content:center}
+.socials{align-items:center;gap:18px}
+.socials a{display:grid;place-items:center;width:23px;height:23px;color:#20292e}
+.socials svg{width:17px;height:17px;display:block;fill:currentColor}
+
+@media(max-width:800px){
+ .nav-dropdown .dropdown-menu.mega-menu{width:min(720px,calc(100vw - 28px));gap:18px;padding:22px}
+ .hero-media-row{grid-template-columns:minmax(0,1.4fr) minmax(220px,.8fr)}
+ .course-card{height:325px}
+ .footer-bottom{grid-template-columns:1fr auto}
+ .legal-links{justify-content:flex-start}
+ .socials{grid-column:1/-1}
+}
+@media(max-width:620px){
+ .nav-dropdown .dropdown-menu.mega-menu{top:42px;left:50%;width:calc(100vw - 24px);padding:17px;grid-template-columns:1fr;gap:13px;max-height:72vh;overflow:auto}
+ .mega-heading{margin-bottom:5px}
+ .mega-column a{font-size:14px!important;padding:5px 0!important}
+ .mega-column p{margin-bottom:6px}
+ .hero-media-row{grid-template-columns:1fr}
+ .video-poster{height:230px}
+ .promo-card{min-height:0}
+ .course-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .course-card{height:280px}
+ .course-card-content{left:12px;right:10px;bottom:11px}
+ .course-card h3{font-size:16px}
+ .course-card p{font-size:10px}
+ .purchase-row{display:flex;margin-top:10px;gap:5px}
+ .price-label strong{font-size:13px}
+ .buy-btn{padding:8px 9px;font-size:9px;gap:5px}
+ .buy-btn .bag-svg{width:12px;height:12px}
+ .feature-stat-grid{gap:6px}
+ .feature-stat{min-height:94px;padding:10px 7px}
+ .feature-stat p{font-size:9px}
+ .platform-card{align-items:flex-start}
+ .platform-card .platform-preview{width:32%;margin-top:28px}
+ .teacher-row img{width:38px;height:38px}
+ .metric{min-height:130px}
+ .metric strong{font-size:21px}
+ .footer-bottom{display:flex;flex-direction:column;align-items:flex-start}
+ .legal-links{justify-content:flex-start}
+ .socials{grid-column:auto}
+}
+@media(max-width:390px){
+ .course-card{height:260px}
+ .purchase-row{align-items:flex-start;flex-direction:column}
+ .buy-btn{margin-top:5px}
+ .teacher-row{gap:5px}
+ .teacher-row img{width:33px;height:33px}
+}
+
+
+/* PLAYER ORIGINAL DO SUPER ITA/IME */
+.video-poster{
+    position:relative;
+    width:100%;
+    height:auto;
+    aspect-ratio:16/9;
+    overflow:hidden;
+    border-radius:18px;
+    background:#111;
+}
+.video-poster iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+    display:block;
+}
+
+</style>
+<style id="replica-ajustes-r4">
+
+/* RODADA 4 - AJUSTES VISUAIS */
+.mega-column .mega-brand{
+  display:block!important;
+  padding:0!important;
+  margin:0 0 7px!important;
+  font-family:Anek,Ubuntu,sans-serif;
+  font-size:21px!important;
+  font-weight:400!important;
+  letter-spacing:-.7px;
+  color:#30383d!important;
+  line-height:1.2;
+}
+.mega-brand span{color:#18a77e;font-weight:700}
+.mega-column .mega-brand:hover{background:transparent!important}
+.mega-column p{font-size:11px;line-height:1.45;color:#7d878c}
+.mega-column .mega-heading{margin-bottom:13px}
+
+.promo-card{
+  position:relative;
+  min-height:100%;
+  padding:24px 17px 16px;
+  border:2px solid #cbd77c;
+  border-radius:20px;
+  overflow:visible;
+  gap:12px;
+  box-shadow:0 5px 20px #173b2c0c;
+}
+.promo-top{position:relative;text-align:center;padding-top:5px}
+.promo-brandline{position:relative;display:flex;justify-content:center;align-items:center;min-height:24px}
+.promo-tag{
+  display:inline-block;
+  padding:4px 17px;
+  border-radius:18px;
+  background:#8fc64d;
+  color:white;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:2.5px;
+}
+.promo-discount-badge{
+  position:absolute;
+  top:-25px;
+  right:-18px;
+  width:58px;
+  height:67px;
+  padding-top:15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  color:white;
+  background:#b8bd57;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 83%,0 100%);
+  font-size:18px;
+  font-weight:800;
+  line-height:1.1;
+}
+.promo-discount-badge small{font-size:12px}
+.promo-wordmark{
+  margin-top:7px;
+  color:#168c55;
+  font-family:Anek,Ubuntu,sans-serif;
+  font-size:clamp(25px,2.5vw,36px);
+  line-height:1;
+  letter-spacing:-1.7px;
+  font-weight:700;
+}
+.promo-wordmark span{
+  display:block;
+  margin-top:5px;
+  color:#397b50;
+  font-family:Mulish,Arial,sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:5px;
+}
+.promo-list{
+  list-style:none;
+  padding:0;
+  margin:3px 0;
+  color:#4d5a57;
+  font-size:11px;
+  line-height:1.45;
+}
+.promo-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  padding:5px 0;
+}
+.promo-list li:before{display:none}
+.promo-feature-icon{
+  flex:0 0 16px;
+  color:#376d5a;
+  font-size:13px;
+  text-align:center;
+  line-height:1.4;
+}
+.promo-price{
+  border-radius:13px;
+  background:#f3f6f3;
+  padding:13px 14px;
+  color:#62716b;
+  font-size:10px;
+  line-height:1.45;
+}
+.promo-price s{color:#89938d}
+.promo-price strong{
+  display:block;
+  margin:4px 0;
+  color:#125b4c;
+  font-size:27px;
+  line-height:1.15;
+}
+.promo-price .cash{
+  display:block;
+  font-size:11px;
+  color:#526d62;
+}
+.promo-action{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:10px;
+  padding:12px;
+  border-radius:24px;
+}
+.promo-action .bag-svg{width:15px;height:15px}
+
+.fb-video-player{
+  position:relative;
+  width:100%;
+  height:100%;
+  min-height:240px;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border-radius:18px;
+  background:#071c19;
+  color:white;
+}
+.fb-video-player iframe,
+.fb-youtube-host{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+}
+.fb-youtube-host iframe{pointer-events:none}
+.fb-player-top{
+  position:absolute;
+  z-index:3;
+  top:0;left:0;right:0;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:14px 17px;
+  background:linear-gradient(#0009,transparent);
+  pointer-events:none;
+  font-size:12px;
+  font-weight:700;
+}
+.fb-player-logo{
+  display:grid;
+  place-items:center;
+  width:26px;height:26px;
+  border-radius:50%;
+  background:#16a77c;
+  color:white;
+  font-size:10px;
+  font-weight:900;
+}
+.fb-player-subtitle{font-size:10px;font-weight:400;opacity:.8}
+.fb-player-center{
+  position:absolute;
+  z-index:4;
+  inset:0;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+}
+.fb-player-big-play{
+  pointer-events:auto;
+  width:60px;height:60px;
+  border:0;
+  border-radius:50%;
+  background:#ffffffdf;
+  color:#147c62;
+  font-size:25px;
+  cursor:pointer;
+  box-shadow:0 3px 20px #0003;
+}
+.fb-player-controls{
+  position:absolute;
+  z-index:5;
+  bottom:0;left:0;right:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:24px 14px 12px;
+  background:linear-gradient(transparent,#000c);
+}
+.fb-player-controls button{
+  flex:0 0 auto;
+  border:0;
+  background:transparent;
+  color:white;
+  font-size:16px;
+  padding:5px;
+  cursor:pointer;
+}
+.fb-player-time{
+  color:#fff;
+  font-size:10px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.fb-player-progress{
+  min-width:30px;
+  width:100%;
+  height:4px;
+  accent-color:#16b98b;
+  cursor:pointer;
+}
+.fb-player-mute{font-size:14px!important}
+.fb-player-fullscreen{font-size:19px!important}
+.fb-player-controls button:focus-visible,
+.fb-player-big-play:focus-visible{
+  outline:2px solid white;
+  outline-offset:3px;
+}
+.fb-player-playing .fb-player-center{opacity:0;transition:opacity .2s}
+.fb-video-player:hover .fb-player-center,
+.fb-video-player:focus-within .fb-player-center{opacity:1}
+.fb-player-playing:not(:hover):not(:focus-within) .fb-player-center{opacity:0}
+
+.price-label{font-size:10px;line-height:1.45}
+.price-label .old-price{
+  display:block;
+  margin-bottom:3px;
+  color:#e4e9e6;
+  font-size:10px;
+  text-decoration:none;
+}
+.price-label .old-price s{text-decoration:line-through}
+.price-label strong{
+  display:block;
+  color:white;
+  font-size:19px;
+  line-height:1.2;
+  margin:2px 0;
+}
+.price-label .cash-price{
+  display:block;
+  color:#e7eeeb;
+  font-size:10px;
+}
+.discount{font-weight:700}
+.discount[hidden]{display:none!important}
+.course-card .purchase-row{align-items:center}
+.course-card .buy-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-width:125px;
+}
+.course-card .buy-btn .bag-svg{width:15px;height:15px}
+
+.metric-icon{
+  width:46px;height:46px;
+  margin:0 auto 8px;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  color:#eff6c7;
+}
+.metric-icon svg{width:39px;height:39px;display:block}
+.metric-icon svg .icon-fill{fill:#eff6c7}
+.metric-icon svg .icon-line{
+  fill:none;
+  stroke:#168b6e;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.testimonial-card{padding:25px}
+.testimonial-course{
+  margin:0 0 10px;
+  color:#414b4f;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:700;
+}
+.testimonial-copy{font-size:12px;line-height:1.55}
+.quote-mark{
+  display:grid;
+  place-items:center;
+  width:27px;height:27px;
+  margin-bottom:12px;
+  color:#159b76;
+  background:transparent;
+}
+.quote-mark svg{width:25px;height:25px;fill:currentColor}
+
+@media(max-width:620px){
+  .promo-card{padding:22px 16px 15px}
+  .promo-discount-badge{right:-17px}
+  .fb-video-player{min-height:210px}
+  .fb-player-controls{gap:5px;padding:19px 8px 9px}
+  .fb-player-time{font-size:9px}
+  .fb-player-controls button{font-size:14px;padding:4px}
+  .course-card .buy-btn{min-width:0}
+}
+
+</style>
+<style id="replica-ajustes-r5">
+
+/* RODADA 5 */
+.video-poster {
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    position: relative;
+    background: #102b27;
+}
+.fb-poster-button {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    background: #102b27;
+}
+.fb-poster-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+.fb-poster-button::after {
+    content: "▶";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #ffffffdc;
+    color: #13866b;
+    font-size: 25px;
+    box-shadow: 0 3px 20px #0004;
+}
+.fb-poster-button:hover::after {
+    transform: translate(-50%,-50%) scale(1.08);
+}
+.fb-video-iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.course-card .buy-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-decoration: none;
+}
+.course-card .buy-btn .bag-svg {
+    width: 15px;
+    height: 15px;
+}
+.testimonial-course {
+    display: block;
+    margin: 0 0 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    font-weight: 700;
+    color: #414b4f;
+}
+.testimonial-course[hidden] {
+    display: none;
+}
+.testimonial-viewport {
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.testimonial-viewport.is-dragging {
+    cursor: grabbing;
+}
+.testimonial-track {
+    display: flex;
+    gap: 14px;
+    will-change: transform;
+    transition: transform .65s cubic-bezier(.22,.61,.36,1);
+}
+.testimonial-card {
+    flex: 0 0 calc(50% - 7px);
+}
+.testimonial-copy {
+    user-select: text;
+    -webkit-user-select: text;
+}
+@media(max-width:620px) {
+    .video-poster {
+        aspect-ratio: 16 / 9;
+    }
+    .testimonial-card {
+        flex-basis: 85%;
+    }
+}
+
+</style>
+
+
+
+<style id="replica-ajustes-r7">
+
+/* =====================================================
+   RODADA 7 — RESTAURAÇÃO E FIDELIDADE VISUAL
+   ===================================================== */
+
+/* CARD SUPER ITA/IME */
+.promo-card {
+    position:relative !important;
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:space-between !important;
+    gap:12px !important;
+    min-height:350px !important;
+    height:100%;
+    padding:22px 17px 15px !important;
+    overflow:visible !important;
+    border:2px solid #c7d579 !important;
+    border-radius:21px !important;
+    background:#fff !important;
+    box-shadow:0 4px 18px #183c2a0b !important;
+    color:#39443f;
+}
+
+.promo-top {
+    position:relative;
+    text-align:center;
+    padding-top:4px;
+}
+
+.promo-brandline {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.promo-tag {
+    display:inline-block;
+    padding:4px 17px;
+    border-radius:20px;
+    background:#91c94d;
+    color:white;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:3px;
+}
+
+.promo-discount-badge {
+    position:absolute;
+    top:-25px;
+    right:-17px;
+    z-index:5;
+    width:61px;
+    height:69px;
+    padding-top:12px;
+    display:flex;
+    align-items:center;
+    flex-direction:column;
+    color:white;
+    background:linear-gradient(145deg,#c3c36b,#a5b548);
+    clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);
+    font-size:21px;
+    font-weight:800;
+    line-height:1.1;
+}
+
+.promo-discount-badge small {
+    font-size:12px;
+}
+
+.promo-wordmark {
+    margin-top:7px;
+    color:#188c55;
+    font-family:Anek,Ubuntu,sans-serif;
+    font-weight:700;
+    font-size:clamp(25px,2.8vw,35px);
+    letter-spacing:-1.6px;
+    line-height:1;
+}
+
+.promo-wordmark span {
+    display:block;
+    margin-top:6px;
+    font-family:Mulish,Arial,sans-serif;
+    color:#397b50;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:6px;
+}
+
+.promo-list {
+    list-style:none;
+    margin:2px 0;
+    padding:0;
+    color:#4b5551;
+    font-size:11px;
+    line-height:1.4;
+}
+
+.promo-list li {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:5px 0;
+}
+
+.promo-list svg {
+    width:16px;
+    height:16px;
+    flex:0 0 16px;
+    stroke:#344c43;
+    fill:none;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.promo-pricebox {
+    padding:13px 14px;
+    border-radius:14px;
+    background:#f2f5f4;
+    color:#63716b;
+    font-size:11px;
+    line-height:1.4;
+}
+
+.promo-pricebox .promo-old {
+    display:block;
+    margin-bottom:5px;
+}
+
+.promo-pricebox .promo-installments {
+    display:block;
+    color:#185c4d;
+    font-size:20px;
+    line-height:1.1;
+}
+
+.promo-pricebox .promo-amount {
+    display:block;
+    color:#145b4b;
+    font-size:31px;
+    font-weight:800;
+    line-height:1.12;
+    letter-spacing:-.8px;
+}
+
+.promo-pricebox .promo-cash {
+    display:block;
+    margin-top:5px;
+    color:#526d62;
+    font-size:11px;
+}
+
+.promo-card .promo-action {
+    display:flex !important;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    width:100%;
+    margin-top:10px;
+    padding:13px 12px;
+    border-radius:25px;
+    background:#16a77f;
+    color:#fff;
+    font-size:12px;
+    font-weight:700;
+}
+
+.promo-card .promo-action svg {
+    width:17px;
+    height:17px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+/* RESTAURAÇÃO DOS CARDS DOS CURSOS */
+.course-cards {
+    width:100%;
+    max-width:100%;
+    gap:12px;
+}
+
+.course-card {
+    position:relative !important;
+    height:350px !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+    isolation:isolate;
+    border-radius:20px !important;
+    background:#172b25;
+    color:white;
+}
+
+.course-card > img {
+    position:absolute !important;
+    inset:0;
+    z-index:0;
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    transition:transform .6s cubic-bezier(.2,.7,.2,1);
+}
+
+.course-card::before,
+.course-card::after {
+    content:none !important;
+    display:none !important;
+}
+
+/* Gradiente escuro normal */
+.course-card-shade {
+    position:absolute;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    background:linear-gradient(
+        180deg,
+        transparent 20%,
+        rgba(0,0,0,.08) 42%,
+        rgba(0,0,0,.82) 100%
+    );
+}
+
+/* Gradiente verde que aparece no hover */
+.course-card-hover-shade {
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    opacity:0;
+    background:linear-gradient(
+        180deg,
+        rgba(0,100,70,.03) 10%,
+        rgba(0,125,83,.38) 52%,
+        rgba(0,151,100,.97) 100%
+    );
+    transition:opacity .48s ease;
+}
+
+.course-card .discount {
+    position:absolute !important;
+    z-index:5 !important;
+    top:14px !important;
+    left:15px !important;
+    padding:7px 13px !important;
+    border-radius:22px !important;
+    background:#18aa7e !important;
+    color:white !important;
+    font-size:11px !important;
+    font-weight:700;
+}
+
+.course-card .course-card-content {
+    position:absolute !important;
+    z-index:3 !important;
+    left:20px !important;
+    right:18px !important;
+    bottom:17px !important;
+    width:auto !important;
+    transform:translate3d(0,0,0);
+    transition:transform .48s cubic-bezier(.22,.61,.36,1);
+}
+
+.course-card .course-card-content h3 {
+    margin:0 0 5px;
+    color:white;
+    font-size:23px;
+    line-height:1.15;
+    font-weight:800;
+}
+
+.course-card .course-card-content > p {
+    margin:0;
+    color:#fff;
+    font-size:12px;
+    line-height:1.4;
+}
+
+.course-card .purchase-row {
+    display:flex !important;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:18px !important;
+    padding-top:12px !important;
+    border-top:1px solid #ffffff65;
+}
+
+.course-card .price-label {
+    min-width:0;
+    flex:1;
+    color:white;
+    font-size:10px;
+    line-height:1.4;
+}
+
+.course-card .price-label .old-price {
+    display:block;
+    color:#f0f0f0;
+    font-size:10px;
+}
+
+.course-card .price-label strong {
+    display:block;
+    margin:3px 0;
+    color:white;
+    font-size:20px;
+    line-height:1.15;
+}
+
+.course-card .price-label .cash-price {
+    display:block;
+    color:#f0f0f0;
+    font-size:10px;
+}
+
+.course-card .buy-btn {
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    min-width:125px;
+    padding:12px 14px;
+    border:0;
+    border-radius:30px;
+    background:white;
+    color:#155b4d;
+    font-size:11px;
+    font-weight:800;
+    text-decoration:none;
+    white-space:nowrap;
+}
+
+.course-card .buy-btn .bag-svg {
+    width:16px;
+    height:16px;
+}
+
+.course-card-hover-label {
+    position:absolute;
+    z-index:4;
+    left:12px;
+    right:12px;
+    bottom:19px;
+    color:white;
+    text-align:center;
+    font-size:14px;
+    font-weight:500;
+    opacity:0;
+    transform:translateY(9px);
+    pointer-events:none;
+    transition:opacity .4s ease,transform .4s ease;
+}
+
+/* Hover somente em dispositivos com mouse */
+@media (hover:hover) and (pointer:fine) {
+    .course-card:hover > img {
+        transform:scale(1.035);
+    }
+
+    .course-card:hover .course-card-hover-shade {
+        opacity:1;
+    }
+
+    .course-card:hover .course-card-content {
+        transform:translate3d(0,-48px,0);
+    }
+
+    .course-card:hover .course-card-hover-label {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@media(max-width:800px) {
+    .course-card {
+        height:325px !important;
+    }
+}
+
+@media(max-width:620px) {
+    .course-cards {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:8px;
+    }
+
+    .course-card {
+        height:285px !important;
+    }
+
+    .course-card .course-card-content {
+        left:12px !important;
+        right:10px !important;
+        bottom:12px !important;
+    }
+
+    .course-card .course-card-content h3 {
+        font-size:17px;
+    }
+
+    .course-card .course-card-content > p {
+        font-size:10px;
+    }
+
+    .course-card .purchase-row {
+        gap:5px;
+        margin-top:12px !important;
+        padding-top:9px !important;
+    }
+
+    .course-card .price-label strong {
+        font-size:15px;
+    }
+
+    .course-card .buy-btn {
+        min-width:0;
+        gap:5px;
+        padding:9px 9px;
+        font-size:9px;
+    }
+
+    .course-card .buy-btn .bag-svg {
+        width:12px;
+        height:12px;
+    }
+
+    .course-card-hover-label {
+        font-size:11px;
+        bottom:13px;
+    }
+
+    .promo-card {
+        min-height:330px !important;
+    }
+}
+
+@media(max-width:390px) {
+    .course-card {
+        height:270px !important;
+    }
+
+    .course-card .purchase-row {
+        gap:4px;
+    }
+
+    .course-card .price-label strong {
+        font-size:13px;
+    }
+}
+
+/* CARROSSEL AUTOMÁTICO DOS PROFESSORES */
+.teacher-carousel {
+    display:block !important;
+    width:100%;
+    max-width:100%;
+    overflow:hidden;
+    position:relative;
+    margin-top:18px;
+    -webkit-mask-image:linear-gradient(
+        90deg,
+        transparent,
+        #000 7%,
+        #000 93%,
+        transparent
+    );
+    mask-image:linear-gradient(
+        90deg,
+        transparent,
+        #000 7%,
+        #000 93%,
+        transparent
+    );
+}
+
+.teacher-marquee-track {
+    display:flex;
+    width:max-content;
+    align-items:center;
+    animation:fbTeacherLoop 27s linear infinite;
+}
+
+.teacher-marquee-group {
+    display:flex;
+    flex:0 0 auto;
+    align-items:center;
+    gap:13px;
+    padding-right:13px;
+}
+
+.teacher-marquee-group img {
+    display:block;
+    width:43px;
+    height:43px;
+    flex:0 0 43px;
+    border-radius:50%;
+    border:2px solid white;
+    object-fit:cover;
+    background:#e6efeb;
+    box-shadow:0 2px 7px #173b2a22;
+}
+
+.teacher-carousel:hover .teacher-marquee-track {
+    animation-play-state:paused;
+}
+
+@keyframes fbTeacherLoop {
+    from { transform:translateX(0); }
+    to { transform:translateX(-50%); }
+}
+
+@media(max-width:620px) {
+    .teacher-marquee-group {
+        gap:9px;
+        padding-right:9px;
+    }
+
+    .teacher-marquee-group img {
+        width:37px;
+        height:37px;
+        flex-basis:37px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .teacher-marquee-track {
+        animation:none;
+    }
+}
+
+/* ÍCONES VETORIAIS */
+.metric-icon {
+    display:grid !important;
+    place-items:center;
+    width:48px !important;
+    height:48px !important;
+    margin:0 auto 8px !important;
+    color:#f3f8d2;
+    background:transparent !important;
+}
+
+.metric-icon svg {
+    display:block;
+    width:43px;
+    height:43px;
+    overflow:visible;
+}
+
+.metric-icon .icon-fill {
+    fill:#f2f7d2;
+    stroke:none;
+}
+
+.metric-icon .icon-stroke {
+    fill:none;
+    stroke:#f2f7d2;
+    stroke-width:2.3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.metric-icon .icon-dark-stroke {
+    fill:none;
+    stroke:#13866a;
+    stroke-width:2.6;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+.feature-stat-icon {
+    display:grid;
+    place-items:center;
+}
+
+.feature-stat-icon svg {
+    width:19px;
+    height:19px;
+    display:block;
+    fill:none;
+    stroke:white;
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#inicio" aria-label="Farias Brito Online"><img src="./imagens/logo-fbonline.svg" alt="FB Online"></a>
+    <nav class="nav" aria-label="Navegação principal">
+      <div class="nav-dropdown"><a class="nav-link" href="#cursos-enem">Nossos Cursos <span class="chevron">⌄</span></a><div class="dropdown-menu"><a href="#cursos-enem">ENEM e Medicina</a><a href="#cursos-militares">Vestibulares Militares</a><a href="#cursos-gratuitos">Cursos gratuitos</a></div></div>
+      <a class="nav-link materials" href="#cursos-gratuitos">Materiais Didáticos</a>
+    </nav>
+    <a class="student-btn" href="https://aluno.fbonline.com.br/" target="_blank" rel="noopener">Já sou aluno</a>
+  </div>
+</header>
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1>Um plano <span class="green-word">sob medida</span><br>para a sua <span class="green-word">aprovação</span></h1>
+        <p class="hero-intro">Cursos completos e intensivos, desenhados com a metodologia FB Online para garantir sua aprovação.</p>
+      </div>
+      <div class="hero-media-row">
+        <div class="video-poster">
+          <img src="./imagens/cursos/superita-picture.webp" alt="Estudante e materiais do Super ITA/IME" onerror="this.src='./imagens/cursos/superita-picture.jpeg'">
+          <div class="video-overlay"><button class="play-button" aria-label="Reproduzir vídeo" onclick="this.textContent=this.textContent==='Ⅱ'?'▶':'Ⅱ'">▶</button></div>
+          <div class="video-controls"><span>▶</span><span>0:00</span><div class="video-progress"><span></span></div><span>04:42</span><span>⚙</span></div>
+        </div>
+        <aside class="promo-card">
+          <div class="promo-top"><span class="promo-tag">SUPER</span><h2>ITA/IME <small>2027</small></h2></div>
+          <ul class="promo-list"><li>Kit com apostilas impressas</li><li>Aulas ao vivo e gravadas</li><li>Planos de estudos personalizados</li><li>Correções e muito mais</li></ul>
+          <div><div class="promo-offer">Conheça as condições disponíveis<strong>Super ITA/IME</strong>Preparação completa para sua aprovação.</div><a class="promo-action" href="#cursos-militares">Adquira agora　→</a></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="course-section" id="cursos-enem">
+    <div class="wrap">
+      <div class="section-kicker">Cursos ENEM</div>
+      <div class="course-heading"><h2>A preparação de <span class="green-word">referência</span><br>para o <span class="green-word">Enem e Medicina</span></h2><p>Tenha a metodologia Farias Brito em sua casa. Um curso preparatório completo com cronograma estratégico para você garantir sua vaga no curso que desejar.</p></div>
+      <div class="plan-tabs" data-plan-group="enem"><button class="plan-tab active">Anual</button><button class="plan-tab">Semestral</button><button class="plan-tab">Mensal</button></div>
+      <div class="course-cards">
+        <article class="course-card"><img src="./imagens/cursos/enem-picture.png" alt="Curso ENEM"><span class="discount">20% OFF</span><div class="course-card-content"><h3>ENEM</h3><p>Seu ponto de partida até a aprovação</p><div class="purchase-row"><div class="price-label">Planos disponíveis<strong>ENEM</strong></div><button class="buy-btn" onclick="document.querySelector('#faq').scrollIntoView({behavior:'smooth'})">Adquira agora　♧</button></div></div></article>
+        <article class="course-card"><img src="./imagens/cursos/enem-medicina-picture.png" alt="Curso ENEM e Medicina"><span class="discount">20% OFF</span><div class="course-card-content"><h3>ENEM + Medicina</h3><p>Prepare-se para conquistar a aprovação em Medicina</p><div class="purchase-row"><div class="price-label">Planos disponíveis<strong>ENEM + Medicina</strong></div><button class="buy-btn" onclick="document.querySelector('#faq').scrollIntoView({behavior:'smooth'})">Adquira agora　♧</button></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="course-section military-section" id="cursos-militares">
+    <div class="wrap">
+      <div class="section-kicker">Cursos Militares</div>
+      <div class="course-heading"><h2>A preparação de <span class="green-word">referência</span><br>para a sua <span class="green-word">Carreira Militar</span></h2><p>Supere a concorrência com a disciplina e a metodologia Farias Brito, uma tradição de 90 anos em ensino.</p></div>
+      <div class="plan-tabs" data-plan-group="militar"><button class="plan-tab active">Anual</button><button class="plan-tab">Semestral</button><button class="plan-tab">Mensal</button></div>
+      <div class="course-cards"><article class="course-card"><img src="./imagens/cursos/ita-e-ime-picture.png" alt="Curso ITA e IME"><span class="discount">30% OFF</span><div class="course-card-content"><h3>ITA / IME</h3><p>Prepare-se com quem entende de aprovação.</p><div class="purchase-row"><div class="price-label">Planos disponíveis<strong>ITA / IME</strong></div><button class="buy-btn" onclick="document.querySelector('#faq').scrollIntoView({behavior:'smooth'})">Adquira agora　♧</button></div></div></article></div>
+    </div>
+  </section>
+
+  <section class="ecosystem">
+    <div class="wrap">
+      <h2 class="section-title">Mais que um Curso Online:<br>Um <span class="green-word">Ecossistema de Aprovação</span> na sua casa</h2>
+      <p class="section-subtitle">Tecnologia, conteúdo e inteligência integrados para criar o cronograma mais eficiente até a sua aprovação.</p>
+      <div class="feature-top">
+        <article class="feature-card green"><h3>Estude com o método de quem Lidera o Jogo</h3><p>Referência nacional em aprovações no ITA e IME. Primeiro lugar no ENEM por 9 anos consecutivos.</p><div class="feature-icons"><span>✦</span><span>♜</span></div></article>
+        <article class="feature-card"><h3>Sua sala de aula em <span class="green-word">qualquer lugar</span></h3><p>Leve a tradição do Farias Brito com uma plataforma digital completa dentro da sua casa. Estude com nossa metodologia de aprovação, no formato online e onde você estiver.</p></article>
+      </div>
+      <div class="feature-bottom">
+        <article class="feature-card small"><h3>Para cada objetivo, uma estratégia de <span class="green-word">ensino direcionada</span></h3><p>Organize sua rotina com a nossa estratégia comprovada. Ganhe tempo e confiança com a metodologia que é referência em aprovação.</p></article>
+        <article class="feature-card small green"><h3>Apostilas completas e questões calibradas</h3><p>Simule o desafio real, garantindo sua preparação para os vestibulares mais concorridos do Brasil.</p></article>
+        <article class="feature-card small"><h3>Aprenda com a equipe de professores que é <span class="green-word">referência nacional</span></h3><p>Conte com professores experientes e uma metodologia de ensino reconhecida.</p><div class="feature-icons"><span>●</span><span>●</span><span>●</span><span>●</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="results"><div class="wrap"><h2>Resultados comprovados:<br>Liderança em aprovações no Brasil</h2><p class="results-intro">Do ENEM ao ITA, nossos alunos conquistam as vagas mais disputadas do país.<br>Veja por que somos a escolha de quem quer vencer.</p><div class="metrics"><article class="metric"><span class="metric-icon">✦</span><strong>+2 Mil<br>Aprovações</strong><p>Nos vestibulares ITA e IME</p></article><article class="metric"><span class="metric-icon">♜</span><strong>1º Lugar no<br>Enem</strong><p>9 vezes líder no ranking das melhores escolas do Brasil</p></article><article class="metric"><span class="metric-icon">✧</span><strong>+1.500<br>Aprovados</strong><p>A maior aprovação em medicina em 2025</p></article><article class="metric"><span class="metric-icon">♙</span><strong>+90 Anos</strong><p>De tradição e referência em educação</p></article></div></div></section>
+
+  <section class="free-section" id="cursos-gratuitos"><div class="wrap"><div class="free-label">◉　Cursos Gratuitos</div><h2 class="section-title">Conheça a metodologia do FB Online <span class="green-word">gratuitamente</span></h2><p class="section-subtitle">Comece pela base. Reveja os fundamentos e conheça a plataforma por dentro antes de escolher um curso preparatório completo.</p><div class="free-cards"><article class="free-card"><span class="free-tag">PARA ENEM E VESTIBULARES</span><h3>Fundamentos</h3><p>Antes de dominar os assuntos mais avançados do Enem e dos vestibulares, é preciso ter a base firme. Aqui você revisa os conceitos essenciais de Português, Matemática, Química e Física.</p><div class="free-bottom"><span>Gratuito</span><a href="https://aluno.fbonline.com.br/" target="_blank" rel="noopener">Comece agora　→</a></div></article><article class="free-card"><span class="free-tag">PARA ITA/IME</span><h3>Treinamento<br>ITA/IME</h3><p>As provas do ITA e do IME cobram domínio profundo de exatas. Aqui você tem aulas de conceitos introdutórios que preparam o terreno para as questões mais desafiadoras.</p><div class="free-bottom"><span>Gratuito</span><a href="https://aluno.fbonline.com.br/" target="_blank" rel="noopener">Comece agora　→</a></div></article></div></div></section>
+
+  <section class="testimonials"><div class="wrap"><h2 class="section-title">Eles confiaram na nossa<br>metodologia e <span class="green-word">conquistaram a vaga</span></h2><div class="testimonial-viewport"><div class="testimonial-track" id="testimonial-track"><article class="testimonial-card"><span class="quote-mark">❝</span><p class="testimonial-course">Depoimentos de alunos</p><p class="testimonial-copy">Carregando depoimentos...</p></article></div></div><div class="testimonial-controls"><button type="button" id="testimonial-prev" aria-label="Anterior">‹</button><button type="button" id="testimonial-next" aria-label="Próximo">›</button></div></div></section>
+
+  <section class="faq-section" id="faq"><div class="wrap"><h2>Ainda tem dúvidas? A gente responde.</h2><div class="faq-tabs"><button class="faq-tab active" data-faq="cursos">Cursos e Metodologia</button><button class="faq-tab" data-faq="pagamento">Pagamento e Assinatura</button><button class="faq-tab" data-faq="suporte">Suporte e Plataforma</button></div><div class="faq-list" id="faq-list"></div></div></section>
+</main>
+
+<footer class="site-footer"><div class="wrap"><div class="footer-panel"><div class="footer-main"><div class="footer-brand"><img src="./imagens/logo-fbonline.svg" alt="FB Online"><p>O FB Online é o curso online do Farias Brito, uma instituição com 91 anos de experiência em Educação.</p></div><div class="footer-col"><h3>Cursos</h3><a href="#cursos-enem">SuperMed</a><a href="#cursos-militares">Super ITA/IME</a><a href="#cursos-enem">Enem</a><a href="#cursos-gratuitos">Curso de Férias</a><a href="#cursos-militares">Vestibulares Militares</a></div><div class="footer-col"><h3>Contato e Suporte</h3><a href="https://www.fbonline.com.br/" target="_blank" rel="noopener">Fale com um consultor</a><a href="mailto:atendimento@fbonline.com.br">atendimento@fbonline.com.br</a></div></div><div class="footer-bottom"><span>© 2026 Sistema Farias Brito.　 Todos os direitos reservados.</span><div class="legal-links"><a href="https://www.fbonline.com.br/">Política de Privacidade</a><a href="https://www.fbonline.com.br/">Termos de Uso</a></div><div class="socials"><a href="https://www.facebook.com/" aria-label="Facebook">f</a><a href="https://www.instagram.com/" aria-label="Instagram">◎</a><a href="https://www.youtube.com/" aria-label="YouTube">▶</a><a href="https://www.x.com/" aria-label="X">𝕏</a></div></div></div></div></footer>
+
+<a class="whatsapp-float" href="https://wa.me/5585981443190" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.6 0 .3 5.3.3 11.8c0 2.1.6 4.2 1.6 6L0 24l6.4-1.7a11.8 11.8 0 0 0 5.7 1.5h.1c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.2-3.5-8.5ZM12.2 21.8h-.1a9.9 9.9 0 0 1-5-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 0 1-1.5-5.3A9.9 9.9 0 0 1 12.1 2a9.8 9.8 0 0 1 7 2.9 9.8 9.8 0 0 1 2.9 7 9.9 9.9 0 0 1-9.8 9.9Zm5.4-7.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.5-1.7-1.7-2-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.1 3c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg></a>
+
+<script>
+// Seletores de plano: mantêm estado visual sem simular compra.
+document.querySelectorAll('.plan-tabs').forEach(group=>group.querySelectorAll('.plan-tab').forEach(button=>button.addEventListener('click',()=>{group.querySelectorAll('.plan-tab').forEach(b=>b.classList.remove('active'));button.classList.add('active')})));
+
+const faqData={
+ cursos:[
+  ['Os professores são os mesmos do curso presencial do Farias Brito?','Sim. Os professores do FB Online são os mesmos que atuam no curso presencial. Todos são altamente qualificados e possuem ampla experiência na preparação para os principais vestibulares e concursos militares do país.'],
+  ['Consigo acompanhar o curso se não tiver uma boa base do ensino médio?','Sim. A metodologia permite revisar os fundamentos e avançar gradualmente nos conteúdos, respeitando o seu planejamento de estudos.'],
+  ['Eu recebo material impresso (apostilas) ao assinar?','A disponibilidade de materiais impressos depende do curso e do plano contratado. Consulte as condições do curso escolhido.'],
+  ['As aulas são ao vivo ou gravadas?','A plataforma reúne aulas gravadas e atividades ao vivo, conforme a programação de cada curso.']
+ ],
+ pagamento:[
+  ['Quais são as formas de pagamento?','As formas de pagamento disponíveis são apresentadas na página de contratação de cada curso.'],
+  ['Posso parcelar a assinatura?','As condições de parcelamento variam de acordo com o curso e o plano escolhido.'],
+  ['Como funciona a renovação da assinatura?','As informações de vigência e renovação são exibidas durante a contratação do plano.']
+ ],
+ suporte:[
+  ['Esqueci minha senha ou não consigo acessar minha conta. O que faço?','Na página oficial de acesso do aluno, utilize a opção de recuperação de senha. Se o problema continuar, entre em contato com o atendimento do FB Online.'],
+  ['Como funciona o tira-dúvidas sobre o conteúdo das aulas?','As orientações de suporte e tira-dúvidas ficam disponíveis na plataforma do curso, conforme a modalidade contratada.'],
+  ['Minhas aulas estão travando. O que pode ser?','Verifique sua conexão com a internet e tente atualizar a página. Se o problema persistir, entre em contato com o suporte.']
+ ]
+};
+function renderFaq(category){const list=document.getElementById('faq-list');list.innerHTML='';faqData[category].forEach((item,index)=>{const article=document.createElement('article');article.className='faq-item'+(index===0?' open':'');const question=document.createElement('button');question.className='faq-question';question.type='button';question.textContent=item[0];const answer=document.createElement('div');answer.className='faq-answer';answer.textContent=item[1];question.addEventListener('click',()=>article.classList.toggle('open'));article.append(question,answer);list.append(article)})}
+document.querySelectorAll('.faq-tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.faq-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');renderFaq(tab.dataset.faq)}));renderFaq('cursos');
+
+// Depoimentos: usa os dados já baixados no arquivo testimonials.json.
+let testimonials=[],testimonialIndex=0;
+function makeTestimonialCard(item){const card=document.createElement('article');card.className='testimonial-card';const quote=document.createElement('span');quote.className='quote-mark';quote.textContent='❝';const course=document.createElement('p');course.className='testimonial-course';course.textContent=item.institution||item.description_short||item.description||'Depoimento de aluno';const copy=document.createElement('p');copy.className='testimonial-copy';const full=(item.testimonial||item.content||item.text||item.description||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();copy.textContent=full.length>200?full.slice(0,200)+'…':full;const read=document.createElement('button');read.className='read-more';read.type='button';read.textContent=full.length>200?'Ler mais':'';read.addEventListener('click',()=>{copy.textContent=copy.textContent.endsWith('…')?full:full.slice(0,200)+'…';read.textContent=copy.textContent===full?'Ler menos':'Ler mais'});const person=document.createElement('div');person.className='testimonial-person';const avatar=document.createElement('img');avatar.alt='';const avatarValue=item.avatar||item.avatar_url||item.image||'';avatar.src=typeof avatarValue==='string'?avatarValue:(avatarValue.url||avatarValue.src||'');avatar.onerror=()=>{avatar.style.display='none'};const name=document.createElement('strong');name.textContent=item.name||item.student_name||'Aluno FB Online';person.append(avatar,name);card.append(quote,course,copy,read,person);return card}
+function drawTestimonials(){const track=document.getElementById('testimonial-track');track.innerHTML='';if(!testimonials.length){const fallback=makeTestimonialCard({name:'Alunos FB Online',description:'Eles confiaram na nossa metodologia e conquistaram a vaga.'});track.append(fallback);return}testimonials.forEach(item=>track.append(makeTestimonialCard(item)));track.style.transform=`translateX(-${testimonialIndex* (track.querySelector('.testimonial-card').getBoundingClientRect().width+14)}px)`}
+fetch('./testimonials.json').then(r=>r.json()).then(data=>{testimonials=Array.isArray(data)?data:(data.data||[]);drawTestimonials()}).catch(()=>drawTestimonials());
+function moveTestimonials(direction){const track=document.getElementById('testimonial-track');const cards=track.querySelectorAll('.testimonial-card');if(!cards.length)return;testimonialIndex=(testimonialIndex+direction+cards.length)%cards.length;drawTestimonials()}
+document.getElementById('testimonial-prev').addEventListener('click',()=>moveTestimonials(-1));document.getElementById('testimonial-next').addEventListener('click',()=>moveTestimonials(1));window.addEventListener('resize',drawTestimonials);setInterval(()=>{if(testimonials.length>1)moveTestimonials(1)},5500);
+
+/* ATUALIZAÇÕES DE INTERAÇÃO E CONTEÚDO */
+(function(){
+  const bag = '<svg class="bag-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>';
+
+  /* Menu expandido em três colunas */
+  const navMenu = document.querySelector(".nav-dropdown .dropdown-menu");
+  if(navMenu){
+    navMenu.classList.add("mega-menu");
+    navMenu.innerHTML = `
+      <div class="mega-column"><span class="mega-heading">Cursos Super</span>
+        <a href="#cursos-enem">Super MED</a>
+        <p>Preparação para conquistar sua vaga nos cursos mais concorridos.</p>
+        <a href="#cursos-militares">Super ITA/IME</a>
+        <p>Preparação completa para os vestibulares militares mais difíceis.</p>
+      </div>
+      <div class="mega-column"><span class="mega-heading">Cursos ENEM</span>
+        <a href="#cursos-enem">Enem + MED</a>
+        <p>Foco no ENEM com aprofundamento para garantir sua vaga em Medicina.</p>
+        <a href="#cursos-enem">Curso Enem</a>
+        <p>A teoria completa para transformar esforço em resultado no Enem.</p>
+      </div>
+      <div class="mega-column"><span class="mega-heading">Cursos Militares</span>
+        <a href="#cursos-militares">Curso ITA/IME</a>
+        <p>Preparação de excelência para os vestibulares militares.</p>
+        <a href="#cursos-militares">Curso EsPCEx</a>
+        <p>Conteúdo direcionado para futuros líderes militares.</p>
+        <a href="#cursos-militares">Curso AFA</a>
+        <p>Conteúdo aprofundado para enfrentar os desafios da Força Aérea.</p>
+        <a href="#cursos-militares">Curso EFOMM</a>
+        <p>Preparação para a Escola de Formação de Oficiais da Marinha.</p>
+      </div>`;
+
+    const trigger = document.querySelector(".nav-dropdown > .nav-link");
+    if(trigger){
+      trigger.setAttribute("aria-haspopup","true");
+      trigger.setAttribute("aria-expanded","false");
+      trigger.addEventListener("click",e=>{
+        if(window.matchMedia("(max-width: 800px)").matches){
+          e.preventDefault();
+          const open=document.querySelector(".nav-dropdown").classList.toggle("menu-open");
+          trigger.setAttribute("aria-expanded",String(open));
+        }
+      });
+      navMenu.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
+        document.querySelector(".nav-dropdown").classList.remove("menu-open");
+        trigger.setAttribute("aria-expanded","false");
+      }));
+    }
+  }
+
+  /* Botão de reprodução: direciona para a página oficial que contém o vídeo.
+     Não simula play/pause sobre uma imagem estática. */
+  const videoOverlay=document.querySelector(".video-overlay");
+  if(videoOverlay){
+    videoOverlay.innerHTML='<a class="play-button" href="https://landing.fbonline.com.br/cursos/superita" target="_blank" rel="noopener" aria-label="Assistir ao vídeo oficial do Super ITA/IME">▶</a><span class="video-hint">Assistir ao vídeo oficial</span>';
+  }
+  const oldVideoControls=document.querySelector(".video-controls");
+  if(oldVideoControls)oldVideoControls.remove();
+
+  /* Oferta Super ITA/IME */
+  const promo=document.querySelector(".promo-card");
+  if(promo){
+    promo.innerHTML=`
+      <div class="promo-top">
+        <div class="promo-headline"><span class="promo-tag">SUPER</span><span class="promo-discount">5% OFF</span></div>
+        <h2>ITA/IME <small>2027</small></h2>
+      </div>
+      <ul class="promo-list">
+        <li>Kit com 8 apostilas impressas</li>
+        <li>42 aulas ao vivo por semana</li>
+        <li>Planos de estudos personalizados</li>
+        <li>8 correções de redações</li>
+        <li>E muito mais...</li>
+      </ul>
+      <div>
+        <div class="promo-price">De R$3.998,04 por até
+          <strong>12x R$316,51</strong>
+          <span class="cash">R$3.798,14 à vista</span>
+        </div>
+        <a class="promo-action" href="https://landing.fbonline.com.br/cursos/superita" target="_blank" rel="noopener">Adquira Agora ${bag}</a>
+      </div>`;
+  }
+
+  /* Preços dos cards de cursos */
+  const coursePrices=[
+    {selector:"#cursos-enem .course-card:nth-child(1)",old:"R$478,80",installments:"12x R$31,92",cash:"ou R$383,04 à vista"},
+    {selector:"#cursos-enem .course-card:nth-child(2)",old:"R$598,80",installments:"12x R$39,92",cash:"ou R$479,04 à vista"},
+    {selector:"#cursos-militares .course-card:nth-child(1)",old:"R$1.848,00",installments:"12x R$107,80",cash:"ou R$1.293,60 à vista"}
+  ];
+  coursePrices.forEach(item=>{
+    const card=document.querySelector(item.selector);
+    if(!card)return;
+    const label=card.querySelector(".price-label");
+    if(label)label.innerHTML=`<span class="old-price">De ${item.old} por até</span><strong>${item.installments}</strong><span class="cash-price">${item.cash}</span>`;
+    const button=card.querySelector(".buy-btn");
+    if(button){
+      button.innerHTML=`Adquira Agora ${bag}`;
+      button.setAttribute("aria-label","Adquira agora");
+    }
+  });
+
+  /* Ecossistema: indicadores e imagem da plataforma */
+  const features=document.querySelector(".feature-top");
+  if(features){
+    const first=features.querySelector(".feature-card:first-child");
+    if(first){
+      first.innerHTML=`
+        <h3>Estude com o método de quem Lidera o Jogo</h3>
+        <div class="feature-stat-grid">
+          <div class="feature-stat">
+            <span class="feature-stat-icon"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <p>Referência Nacional em Aprovações no ITA e IME.</p>
+          </div>
+          <div class="feature-stat">
+            <span class="feature-stat-icon"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10l2 4-2 5H7L5 8l2-4Z"/><path d="M5 8 3 6m16 2 2-2M7 13l-2 4m12-4 2 4"/></svg></span>
+            <p>Primeiro lugar no ENEM por 9 anos consecutivos.</p>
+          </div>
+        </div>`;
+    }
+
+    const second=features.querySelector(".feature-card:nth-child(2)");
+    if(second){
+      second.classList.add("platform-card");
+      second.innerHTML=`
+        <div class="platform-copy">
+          <h3>Sua sala de aula em <span class="green-word">qualquer lugar</span></h3>
+          <p>Leve a tradição do Farias Brito com uma plataforma digital completa dentro da sua casa. A segurança de estudar com a nossa metodologia de aprovação, no formato online e onde você estiver.</p>
+        </div>
+        <img class="platform-preview" src="https://www.fbonline.com.br/_vercel/image?q=100&url=%2Fimages%2Ffrontpage%2Fplatform.png&w=1536" alt="Imagem da plataforma FB Online">`;
+    }
+  }
+
+  /* Fotos dos professores */
+  const teacherCard=document.querySelector(".feature-bottom .feature-card:last-child");
+  if(teacherCard){
+    teacherCard.innerHTML=`
+      <h3>Aprenda com a equipe de professores que é <span class="green-word">referência nacional</span> em aprovação</h3>
+      <div class="teacher-row">
+        <img src="https://www.fbonline.com.br/_vercel/image?q=100&url=%2Fimages%2Fprofessors%2Falexandre-moura.png&w=320" alt="Alexandre Moura">
+        <img src="https://www.fbonline.com.br/_vercel/image?q=100&url=%2Fimages%2Fprofessors%2Fricardo-jorge.png&w=320" alt="Ricardo Jorge">
+        <img src="https://www.fbonline.com.br/_vercel/image?q=100&url=%2Fimages%2Fprofessors%2Fmilton.png&w=320" alt="Milton">
+        <img src="https://www.fbonline.com.br/_vercel/image?q=100&url=%2Fimages%2Fprofessors%2Fvictor-allan.png&w=320" alt="Victor Allan">
+      </div>`;
+  }
+
+  /* Ícones dos indicadores */
+  const metricIcons=[
+    '<svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4M12 12v5m-4 4h8m-6-4h4"/></svg>',
+    '<svg viewBox="0 0 24 24"><path d="m12 2 2.7 6 6.5.7-4.8 4.4 1.3 6.4-5.7-3.2-5.7 3.2 1.3-6.4-4.8-4.4L9.3 8 12 2Z"/></svg>',
+    '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="m8 12-1 9 5-3 5 3-1-9"/></svg>'
+  ];
+  document.querySelectorAll(".metric").forEach((metric,i)=>{
+    const icon=metric.querySelector(".metric-icon");
+    if(icon&&metricIcons[i])icon.innerHTML=metricIcons[i];
+  });
+
+  /* Cabeçalho: esconde ao descer e reaparece ao subir */
+  const header=document.querySelector(".site-header");
+  let previousY=window.scrollY;
+  window.addEventListener("scroll",()=>{
+    const y=window.scrollY;
+    if(y<90||y<previousY-4||document.querySelector(".nav-dropdown.menu-open")){
+      header.classList.remove("header-hidden");
+    }else if(y>previousY+4){
+      header.classList.add("header-hidden");
+    }
+    previousY=y;
+  },{passive:true});
+
+  /* FAQ: no máximo uma resposta aberta */
+  window.renderFaq=function(category){
+    const list=document.getElementById("faq-list");
+    if(!list||!faqData[category])return;
+    list.innerHTML="";
+    faqData[category].forEach((item,index)=>{
+      const article=document.createElement("article");
+      article.className="faq-item"+(index===0?" open":"");
+      const question=document.createElement("button");
+      question.className="faq-question";
+      question.type="button";
+      question.textContent=item[0];
+      question.setAttribute("aria-expanded",String(index===0));
+      const answer=document.createElement("div");
+      answer.className="faq-answer";
+      answer.textContent=item[1];
+      question.addEventListener("click",()=>{
+        const wasOpen=article.classList.contains("open");
+        list.querySelectorAll(".faq-item").forEach(other=>{
+          other.classList.remove("open");
+          other.querySelector(".faq-question").setAttribute("aria-expanded","false");
+        });
+        if(!wasOpen){
+          article.classList.add("open");
+          question.setAttribute("aria-expanded","true");
+        }
+      });
+      article.append(question,answer);
+      list.append(article);
+    });
+  };
+  renderFaq("cursos");
+
+  /* Depoimentos: limpa tags escapadas e permite arrastar */
+  window.makeTestimonialCard=function(item){
+    const card=document.createElement("article");
+    card.className="testimonial-card";
+
+    const quote=document.createElement("span");
+    quote.className="quote-mark";
+    quote.textContent="“";
+
+    const course=document.createElement("p");
+    course.className="testimonial-course";
+    course.textContent=item.institution||item.description_short||item.description||"Depoimento de aluno";
+
+    const copy=document.createElement("p");
+    copy.className="testimonial-copy";
+    const raw=String(item.testimonial||item.content||item.text||item.description||"");
+    const decoded=document.createElement("textarea");
+    decoded.innerHTML=raw;
+    const parsed=new DOMParser().parseFromString(decoded.value,"text/html");
+    const full=(parsed.body.textContent||"").replace(/\s+/g," ").trim();
+
+    let expanded=false;
+    copy.textContent=full.length>200?full.slice(0,200)+"…":full;
+
+    const read=document.createElement("button");
+    read.className="read-more";
+    read.type="button";
+    read.textContent=full.length>200?"Ler mais":"";
+    read.hidden=full.length<=200;
+    read.addEventListener("click",()=>{
+      expanded=!expanded;
+      copy.textContent=expanded?full:full.slice(0,200)+(full.length>200?"…":"");
+      read.textContent=expanded?"Ler menos":"Ler mais";
+    });
+
+    const person=document.createElement("div");
+    person.className="testimonial-person";
+    const avatar=document.createElement("img");
+    avatar.alt="";
+    const avatarValue=item.avatar||item.avatar_url||item.image||"";
+    avatar.src=typeof avatarValue==="string"?avatarValue:(avatarValue.url||avatarValue.src||"");
+    avatar.onerror=()=>{avatar.style.display="none";};
+
+    const name=document.createElement("strong");
+    name.textContent=item.name||item.student_name||"Aluno FB Online";
+
+    person.append(avatar,name);
+    card.append(quote,course,copy,read,person);
+    return card;
+  };
+
+  if(typeof drawTestimonials==="function")drawTestimonials();
+
+  const viewport=document.querySelector(".testimonial-viewport");
+  if(viewport){
+    let touchStart=0;
+    viewport.addEventListener("touchstart",e=>{
+      touchStart=e.changedTouches[0].clientX;
+    },{passive:true});
+    viewport.addEventListener("touchend",e=>{
+      const delta=e.changedTouches[0].clientX-touchStart;
+      if(Math.abs(delta)>45)moveTestimonials(delta<0?1:-1);
+    },{passive:true});
+
+    let mouseStart=null;
+    viewport.addEventListener("pointerdown",e=>{
+      if(e.pointerType==="mouse"){
+        mouseStart=e.clientX;
+        viewport.classList.add("is-dragging");
+      }
+    });
+    window.addEventListener("pointerup",e=>{
+      if(mouseStart!==null){
+        const delta=e.clientX-mouseStart;
+        if(Math.abs(delta)>45)moveTestimonials(delta<0?1:-1);
+        mouseStart=null;
+        viewport.classList.remove("is-dragging");
+      }
+    });
+  }
+
+  /* Ícones de redes sociais */
+  const social=document.querySelector(".socials");
+  if(social){
+    social.innerHTML=`
+      <a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z"/></svg></a>
+      <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5Zm0 2.5A2.5 2.5 0 0 0 4.5 7v10A2.5 2.5 0 0 0 7 19.5h10a2.5 2.5 0 0 0 2.5-2.5V7A2.5 2.5 0 0 0 17 4.5H7Zm5 3A4.5 4.5 0 1 1 12 16.5 4.5 4.5 0 0 1 12 7.5Zm0 2.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm5.3-3.4a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg></a>
+      <a href="https://www.youtube.com/" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.1a3 3 0 0 0-2.1-2.2C19 4.4 12 4.4 12 4.4s-7 0-8.9.5A3 3 0 0 0 1 7.1a31 31 0 0 0-.5 4.9 31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.2c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.2 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.6 15.4V8.6l5.9 3.4-5.9 3.4Z"/></svg></a>
+      <a href="https://x.com/" aria-label="X" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.9 5.8 22H2.6l7.3-8.4L1.8 2h6.5l4.5 6.7L18.9 2Zm-1.1 18h1.7L7.3 3.9H5.5L17.8 20Z"/></svg></a>`;
+  }
+})();
+
+</script>
+<script>
+
+/* Incorpora o vídeo Super ITA/IME */
+(function(){
+    const container = document.querySelector(".video-poster");
+    if (!container) return;
+
+    container.innerHTML = `
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/fYWP9Vk2klA?rel=0&modestbranding=1"
+        title="Super ITA/IME 2025 - FB Online"
+        loading="lazy"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+      </iframe>
+    `;
+})();
+
+</script>
+<script id="replica-ajustes-r4">
+
+(function(){
+  const bag = '<svg class="bag-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>';
+
+  /* 1. Menu: tipografia destacada e descrição corrigida */
+  const columns = document.querySelectorAll(".mega-column");
+  if(columns.length >= 3){
+    const firstLinks = columns[0].querySelectorAll("a");
+    if(firstLinks[0]){
+      firstLinks[0].classList.add("mega-brand");
+      firstLinks[0].innerHTML = 'Super <span>MED</span>';
+    }
+    if(firstLinks[1]){
+      firstLinks[1].classList.add("mega-brand");
+      firstLinks[1].innerHTML = 'Super <span>ITA/IME</span>';
+    }
+
+    const militaryLinks = columns[2].querySelectorAll("a");
+    militaryLinks.forEach(link=>{
+      if(link.textContent.toLowerCase().includes("efomm")){
+        const description=link.nextElementSibling;
+        if(description){
+          description.textContent="Preparação assertiva para sua vaga na Escola de Formação de Oficiais.";
+        }
+      }
+    });
+  }
+
+  /* 2. Card Super ITA/IME: hierarquia visual mais próxima do original */
+  const promo=document.querySelector(".promo-card");
+  if(promo){
+    promo.innerHTML=`
+      <div class="promo-top">
+        <div class="promo-brandline">
+          <span class="promo-tag">SUPER</span>
+          <span class="promo-discount-badge"><b>5%</b><small>OFF</small></span>
+        </div>
+        <div class="promo-wordmark">ITA/IME<span>2027</span></div>
+      </div>
+      <ul class="promo-list">
+        <li><span class="promo-feature-icon">▤</span><span>Kit com 8 apostilas impressas</span></li>
+        <li><span class="promo-feature-icon">▣</span><span>42 aulas ao vivo por semana</span></li>
+        <li><span class="promo-feature-icon">☷</span><span>Planos de estudos personalizados</span></li>
+        <li><span class="promo-feature-icon">▧</span><span>8 correções de redações</span></li>
+        <li><span class="promo-feature-icon">→</span><span>E muito mais...</span></li>
+      </ul>
+      <div>
+        <div class="promo-price">
+          De <s>R$3.998,04</s> por até
+          <strong>12x R$316,51</strong>
+          <span class="cash">R$3.798,14 à vista</span>
+        </div>
+        <a class="promo-action" href="https://landing.fbonline.com.br/cursos/superita" target="_blank" rel="noopener">
+          Adquira Agora ${bag}
+        </a>
+      </div>`;
+  }
+
+  /* 3. Player com controles próprios usando o vídeo confirmado do YouTube.
+     O vídeo continua hospedado no YouTube; a interface de controle é personalizada. */
+  const videoBox=document.querySelector(".video-poster");
+  if(videoBox){
+    videoBox.innerHTML=`
+      <div class="fb-video-player" id="fb-video-player">
+        <div class="fb-youtube-host" id="fb-youtube-host"></div>
+        <div class="fb-player-top">
+          <span class="fb-player-logo">FB</span>
+          <span>Super ITA/IME<br><span class="fb-player-subtitle">FB Militar</span></span>
+        </div>
+        <div class="fb-player-center">
+          <button class="fb-player-big-play" id="fb-big-play" aria-label="Reproduzir vídeo">▶</button>
+        </div>
+        <div class="fb-player-controls">
+          <button id="fb-play" aria-label="Reproduzir ou pausar">▶</button>
+          <span class="fb-player-time" id="fb-time">0:00 / 4:42</span>
+          <input class="fb-player-progress" id="fb-progress" type="range" min="0" max="282" value="0" step="1" aria-label="Progresso do vídeo">
+          <button class="fb-player-mute" id="fb-mute" aria-label="Ativar ou desativar áudio">◖))</button>
+          <button class="fb-player-fullscreen" id="fb-fullscreen" aria-label="Tela cheia">⛶</button>
+        </div>
+      </div>`;
+
+    let player=null;
+    const playerBox=document.getElementById("fb-video-player");
+    const playButtons=[document.getElementById("fb-play"),document.getElementById("fb-big-play")];
+    const muteButton=document.getElementById("fb-mute");
+    const progress=document.getElementById("fb-progress");
+    const timeLabel=document.getElementById("fb-time");
+
+    function timeFormat(value){
+      value=Math.max(0,Math.floor(value||0));
+      return Math.floor(value/60)+":"+String(value%60).padStart(2,"0");
+    }
+    function refreshPlayer(){
+      if(!player || typeof player.getCurrentTime!=="function")return;
+      try{
+        const current=player.getCurrentTime()||0;
+        const duration=player.getDuration()||282;
+        progress.max=Math.max(1,Math.floor(duration));
+        progress.value=Math.min(Math.floor(current),progress.max);
+        timeLabel.textContent=timeFormat(current)+" / "+timeFormat(duration);
+        const playing=player.getPlayerState()===1;
+        playerBox.classList.toggle("fb-player-playing",playing);
+        playButtons.forEach(button=>button.textContent=playing?"Ⅱ":"▶");
+        muteButton.textContent=player.isMuted()?"◖×":"◖))";
+      }catch(e){}
+    }
+    function togglePlay(){
+      if(!player)return;
+      try{
+        if(player.getPlayerState()===1)player.pauseVideo();
+        else player.playVideo();
+        setTimeout(refreshPlayer,250);
+      }catch(e){}
+    }
+    playButtons.forEach(button=>button.addEventListener("click",togglePlay));
+    muteButton.addEventListener("click",()=>{
+      if(!player)return;
+      if(player.isMuted())player.unMute();else player.mute();
+      refreshPlayer();
+    });
+    progress.addEventListener("input",()=>{
+      if(player)player.seekTo(Number(progress.value),true);
+    });
+    document.getElementById("fb-fullscreen").addEventListener("click",()=>{
+      if(document.fullscreenElement){
+        document.exitFullscreen?.();
+      }else{
+        playerBox.requestFullscreen?.();
+      }
+    });
+
+    function createYoutubePlayer(){
+      if(!window.YT || !window.YT.Player)return;
+      if(player)return;
+      player=new YT.Player("fb-youtube-host",{
+        videoId:"fYWP9Vk2klA",
+        playerVars:{
+          controls:0,
+          disablekb:1,
+          modestbranding:1,
+          rel:0,
+          playsinline:1,
+          fs:0,
+          iv_load_policy:3,
+          origin:location.origin
+        },
+        events:{
+          onReady:function(event){
+            try{event.target.getIframe().style.pointerEvents="none";}catch(e){}
+            refreshPlayer();
+          },
+          onStateChange:function(){refreshPlayer();}
+        }
+      });
+      window.setInterval(refreshPlayer,500);
+    }
+
+    if(window.YT && window.YT.Player){
+      createYoutubePlayer();
+    }else{
+      window.onYouTubeIframeAPIReady=createYoutubePlayer;
+      if(!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')){
+        const api=document.createElement("script");
+        api.src="https://www.youtube.com/iframe_api";
+        document.head.appendChild(api);
+      }
+    }
+  }
+
+  /* 4. Valores dos planos.
+     Mensal = preço-base anual dividido por 12.
+     Anual e semestral usam os valores publicados/mostrados nas referências. */
+  const prices={
+    enem:{
+      "anual":[
+        {old:"R$478,80",installments:"12x R$31,92",cash:"R$383,04",discount:20},
+        {old:"R$598,80",installments:"12x R$39,92",cash:"R$479,04",discount:20}
+      ],
+      "semestral":[
+        {old:"R$239,40",installments:"6x R$35,91",cash:"R$215,46",discount:10},
+        {old:"R$299,40",installments:"6x R$44,91",cash:"R$269,46",discount:10}
+      ],
+      "mensal":[
+        {monthly:"R$39,90"},
+        {monthly:"R$49,90"}
+      ]
+    },
+    militar:{
+      "anual":[
+        {old:"R$1.848,00",installments:"12x R$107,80",cash:"R$1.293,60",discount:30}
+      ],
+      "semestral":[
+        {old:"R$924,00",installments:"6x R$123,20",cash:"R$739,20",discount:20}
+      ],
+      "mensal":[
+        {monthly:"R$154,00"}
+      ]
+    }
+  };
+
+  function applyPlan(group,plan){
+    const type=group.dataset.planGroup;
+    const list=prices[type]?.[plan];
+    if(!list)return;
+
+    const cards=group.parentElement.querySelectorAll(".course-cards .course-card");
+    cards.forEach((card,index)=>{
+      const data=list[index];
+      if(!data)return;
+
+      const badge=card.querySelector(".discount");
+      if(badge){
+        if(data.discount){
+          badge.hidden=false;
+          badge.textContent=data.discount+"% OFF";
+        }else{
+          badge.hidden=true;
+        }
+      }
+
+      const label=card.querySelector(".price-label");
+      if(label){
+        if(data.monthly){
+          label.innerHTML=`
+            <span class="old-price">Plano mensal</span>
+            <strong>1x ${data.monthly}</strong>
+            <span class="cash-price">cobrança mensal</span>`;
+        }else{
+          label.innerHTML=`
+            <span class="old-price">De <s>${data.old}</s> por até</span>
+            <strong>${data.installments}</strong>
+            <span class="cash-price">ou ${data.cash} à vista</span>`;
+        }
+      }
+
+      const button=card.querySelector(".buy-btn");
+      if(button){
+        button.innerHTML="Adquira Agora "+bag;
+        button.setAttribute("aria-label","Adquira agora");
+      }
+    });
+  }
+
+  document.querySelectorAll(".plan-tabs").forEach(group=>{
+    const buttons=group.querySelectorAll(".plan-tab");
+    buttons.forEach(button=>{
+      button.addEventListener("click",()=>{
+        const plan=button.textContent.trim().toLowerCase();
+        applyPlan(group,plan);
+      });
+    });
+    const active=group.querySelector(".plan-tab.active")||buttons[0];
+    if(active)applyPlan(group,active.textContent.trim().toLowerCase());
+  });
+
+  /* 5. Ícones preenchidos dos resultados */
+  const icons=[
+    `<svg viewBox="0 0 48 48" aria-hidden="true"><path class="icon-fill" d="M24 3 41 9v12c0 11-7 19-17 24C14 40 7 32 7 21V9L24 3Z"/><path class="icon-line" d="m16 23 5 5 11-12"/></svg>`,
+    `<svg viewBox="0 0 48 48" aria-hidden="true"><g class="icon-fill"><ellipse cx="11" cy="12" rx="4" ry="7" transform="rotate(-42 11 12)"/><ellipse cx="8" cy="23" rx="4" ry="7" transform="rotate(-60 8 23)"/><ellipse cx="14" cy="33" rx="4" ry="7" transform="rotate(-35 14 33)"/><ellipse cx="37" cy="12" rx="4" ry="7" transform="rotate(42 37 12)"/><ellipse cx="40" cy="23" rx="4" ry="7" transform="rotate(60 40 23)"/><ellipse cx="34" cy="33" rx="4" ry="7" transform="rotate(35 34 33)"/><circle cx="24" cy="20" r="5"/><path d="M17 37c1-7 4-11 7-11s6 4 7 11Z"/></g></svg>`,
+    `<svg viewBox="0 0 48 48" aria-hidden="true"><path class="icon-fill" d="m24 2 6.2 13.1 14.4 2.1-10.4 10.2 2.5 14.4L24 35l-12.7 6.8 2.5-14.4L3.4 17.2l14.4-2.1L24 2Z"/></svg>`,
+    `<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="icon-fill" cx="24" cy="17" r="11"/><path class="icon-fill" d="m16 26-2 19 10-6 10 6-2-19Z"/><path class="icon-line" d="M19 17h10"/></svg>`
+  ];
+  document.querySelectorAll(".metric-icon").forEach((icon,index)=>{
+    if(icons[index])icon.innerHTML=icons[index];
+  });
+
+  /* 6. Depoimentos: decodifica HTML escapado, recupera o título e limpa o texto */
+  function decodeText(value){
+    let result=String(value||"");
+    for(let i=0;i<4;i++){
+      const box=document.createElement("textarea");
+      box.innerHTML=result;
+      if(box.value===result)break;
+      result=box.value;
+    }
+    const parsed=new DOMParser().parseFromString(result,"text/html");
+    return (parsed.body.textContent||"").replace(/\s+/g," ").trim();
+  }
+
+  window.makeTestimonialCard=function(item){
+    const card=document.createElement("article");
+    card.className="testimonial-card";
+
+    const quote=document.createElement("span");
+    quote.className="quote-mark";
+    quote.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h5v9H2v-7C2 7 5 3 11 2v4c-3 1-5 2-6 5Zm12 0h5v9h-8v-7c0-6 3-10 9-11v4c-3 1-5 2-6 5Z"/></svg>';
+
+    const name=item.name||item.student_name||"Aluno FB Online";
+    const rawTitle=item.title||item.approval_title||item.achievement_title||item.achievement||item.subtitle||item.institution||item.course||item.degree||item.description_short||"";
+    let title=decodeText(rawTitle);
+
+    if(!title && /caio temponi/i.test(name)){
+      title="Aprovado no ITA aos 14 anos";
+    }
+    if(title.length>90)title="";
+
+    const course=document.createElement("p");
+    course.className="testimonial-course";
+    course.textContent=title;
+
+    const rawBody=item.testimonial||item.content||item.text||item.description||item.testimony||"";
+    const full=decodeText(rawBody);
+    const copy=document.createElement("p");
+    copy.className="testimonial-copy";
+
+    let expanded=false;
+    copy.textContent=full.length>200?full.slice(0,200)+"…":full;
+
+    const read=document.createElement("button");
+    read.className="read-more";
+    read.type="button";
+    read.hidden=full.length<=200;
+    read.textContent=full.length>200?"Ler mais":"";
+    read.addEventListener("click",()=>{
+      expanded=!expanded;
+      copy.textContent=expanded?full:full.slice(0,200)+(full.length>200?"…":"");
+      read.textContent=expanded?"Ler menos":"Ler mais";
+    });
+
+    const person=document.createElement("div");
+    person.className="testimonial-person";
+    const avatar=document.createElement("img");
+    avatar.alt="";
+    const avatarValue=item.avatar||item.avatar_url||item.image||"";
+    avatar.src=typeof avatarValue==="string"?avatarValue:(avatarValue.url||avatarValue.src||"");
+    avatar.onerror=()=>{avatar.style.display="none";};
+
+    const student=document.createElement("strong");
+    student.textContent=name;
+
+    person.append(avatar,student);
+    card.append(quote,course,copy,read,person);
+    return card;
+  };
+
+  if(typeof drawTestimonials==="function"){
+    drawTestimonials();
+  }
+})();
+
+</script>
+<script id="replica-ajustes-r5">
+
+(function(){
+
+  /* 1. PLAYER: capa local e carregamento do vídeo somente ao clicar */
+  const videoBox = document.querySelector(".video-poster");
+
+  if (videoBox) {
+    const poster = document.createElement("button");
+    poster.type = "button";
+    poster.className = "fb-poster-button";
+    poster.setAttribute("aria-label", "Reproduzir vídeo Super ITA/IME");
+
+    const img = document.createElement("img");
+    img.src = "./imagens/cursos/superita-picture.webp";
+    img.alt = "Super ITA/IME - FB Online";
+
+    img.onerror = function() {
+      if (!this.src.endsWith("superita-picture.jpeg")) {
+        this.src = "./imagens/cursos/superita-picture.jpeg";
+      }
+    };
+
+    poster.append(img);
+    videoBox.replaceChildren(poster);
+
+    poster.addEventListener("click", function() {
+      const iframe = document.createElement("iframe");
+      iframe.className = "fb-video-iframe";
+      iframe.src =
+        "https://www.youtube-nocookie.com/embed/fYWP9Vk2klA?autoplay=1&controls=1&rel=0&playsinline=1";
+      iframe.title = "Super ITA/IME - FB Online";
+      iframe.allow =
+        "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      videoBox.replaceChildren(iframe);
+    }, { once: true });
+  }
+
+  /* 2. LINKS DOS CURSOS */
+  const destinations = [
+    {
+      selector: "#cursos-enem .course-card:nth-child(1)",
+      url: "https://landing.fbonline.com.br/cursos/enem"
+    },
+    {
+      selector: "#cursos-enem .course-card:nth-child(2)",
+      url: "https://landing.fbonline.com.br/cursos/enem-medicina"
+    },
+    {
+      selector: "#cursos-militares .course-card:nth-child(1)",
+      url: "https://landing.fbonline.com.br/cursos/ita-e-ime"
+    }
+  ];
+
+  destinations.forEach(function(item) {
+    const card = document.querySelector(item.selector);
+    if (!card) return;
+
+    const button = card.querySelector(".buy-btn");
+    if (!button) return;
+
+    const link = document.createElement("a");
+    link.className = button.className;
+    link.innerHTML = button.innerHTML;
+    link.href = item.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.setAttribute("aria-label", "Conhecer e adquirir o curso");
+
+    button.replaceWith(link);
+  });
+
+  /* Link do cartão Super ITA/IME */
+  const promoLink = document.querySelector(".promo-card .promo-action");
+
+  if (promoLink) {
+    promoLink.href =
+      "https://landing.fbonline.com.br/landing/lista-de-espera-superita-2026";
+    promoLink.target = "_blank";
+    promoLink.rel = "noopener noreferrer";
+    promoLink.removeAttribute("onclick");
+  }
+
+  /* 3. DEPOIMENTOS */
+  const approvalTitles = {
+    "joao victor santos": "Aprovado no ITA",
+    "gabriel dario": "Aprovado no ITA aos 14 anos",
+    "caio temponi": "Medicina - UECE",
+    "jamylle ibi apina": "Medicina - UFPB",
+    "vitoria caroline": "Medicina - UERR",
+    "lucas soares": "Medicina - UFC",
+    "allison de freitas": "Aprovado no ITA",
+    "geison vasconcelos": "Aprovada no IME",
+    "lais rodrigues": "Psicologia - UECE",
+    "renata lima": "Direito - UFC",
+    "carlos alberto silveira": "Medicina - UECE",
+    "dnilson ribeiro": "Medicina - UFCA",
+    "givaldo alves": "Aprovado no ITA",
+    "caio bianchi": "Medicina - UECE",
+    "debora lima": "Aprovado no ITA",
+    "pedro samuel": "Aprovado no ITA",
+    "bernardo daldon": "Matemática - IFCE",
+    "matheus bastos": "Ciências Sociais - UFC",
+    "wesley rocha": "1º lugar geral na EsPCEx 2024",
+    "joao pedro hoffmann": "Direito - UNG",
+    "anne kaline monteiro": "Eng. de Alimentos - UFC",
+    "thiago oliveira araripe": "Odontologia - FASC",
+    "maria vitoria de souza": "Aprovada na EsPCEx",
+    "livia wagmaker": "Aprovado na EsPCEx",
+    "felipe larrea": "Aprovado na EsPCEx",
+    "gustavo mendonca": "Aprovado na EsPCEx",
+    "carlos eduardo lima": "Aprovado na AFA",
+    "paulo roberto cardoso": "Aprovado na AFA"
+  };
+
+  function normalize(value) {
+    return String(value || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function cleanHTML(value) {
+    let text = String(value || "");
+
+    for (let i = 0; i < 4; i++) {
+      const decoder = document.createElement("textarea");
+      decoder.innerHTML = text;
+
+      if (decoder.value === text) break;
+      text = decoder.value;
+    }
+
+    const parsed = new DOMParser()
+      .parseFromString(text, "text/html");
+
+    return (parsed.body.textContent || "")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function makeCard(item) {
+    const card = document.createElement("article");
+    card.className = "testimonial-card";
+
+    const quote = document.createElement("span");
+    quote.className = "quote-mark";
+    quote.textContent = "“";
+
+    const name =
+      item.name ||
+      item.student_name ||
+      "Aluno FB Online";
+
+    const title =
+      approvalTitles[normalize(name)] ||
+      cleanHTML(
+        item.approval_title ||
+        item.approved_in ||
+        item.institution ||
+        item.degree ||
+        item.course ||
+        item.result ||
+        item.achievement ||
+        item.title ||
+        item.subtitle ||
+        ""
+      );
+
+    const heading = document.createElement("p");
+    heading.className = "testimonial-course";
+    heading.textContent = title;
+    heading.hidden = !title;
+
+    const body = cleanHTML(
+      item.testimonial ||
+      item.content ||
+      item.text ||
+      item.testimony ||
+      item.message ||
+      item.description ||
+      item.description_short ||
+      ""
+    );
+
+    const copy = document.createElement("p");
+    copy.className = "testimonial-copy";
+
+    let expanded = false;
+    copy.textContent =
+      body.length > 200 ? body.slice(0, 200) + "…" : body;
+
+    const read = document.createElement("button");
+    read.className = "read-more";
+    read.type = "button";
+    read.hidden = body.length <= 200;
+    read.textContent = body.length > 200 ? "Ler mais" : "";
+
+    read.addEventListener("click", function() {
+      expanded = !expanded;
+      copy.textContent = expanded
+        ? body
+        : body.slice(0, 200) + (body.length > 200 ? "…" : "");
+      read.textContent = expanded ? "Ler menos" : "Ler mais";
+    });
+
+    const person = document.createElement("div");
+    person.className = "testimonial-person";
+
+    const avatar = document.createElement("img");
+    avatar.alt = "";
+
+    const avatarValue =
+      item.avatar ||
+      item.avatar_url ||
+      item.image ||
+      "";
+
+    avatar.src = typeof avatarValue === "string"
+      ? avatarValue
+      : (avatarValue.url || avatarValue.src || "");
+
+    avatar.onerror = function() {
+      this.style.display = "none";
+    };
+
+    const student = document.createElement("strong");
+    student.textContent = name;
+
+    person.append(avatar, student);
+    card.append(quote, heading, copy, read, person);
+
+    return card;
+  }
+
+  /* Retira os eventos antigos e cria um carrossel novo */
+  const oldViewport =
+    document.querySelector(".testimonial-viewport");
+
+  if (oldViewport) {
+    const viewport = oldViewport.cloneNode(false);
+    const track = document.createElement("div");
+
+    track.className = "testimonial-track";
+    track.id = "testimonial-track";
+
+    viewport.append(track);
+    oldViewport.replaceWith(viewport);
+
+    let cards = [];
+    let currentIndex = 0;
+    let dragging = false;
+    let hovering = false;
+    let startX = 0;
+    let startTranslate = 0;
+    let lastX = 0;
+    let lastTime = 0;
+    let velocity = 0;
+    let pointerId = null;
+
+    function stepSize() {
+      const first = track.querySelector(".testimonial-card");
+      if (!first) return 1;
+
+      const gap =
+        parseFloat(getComputedStyle(track).gap) || 14;
+
+      return first.getBoundingClientRect().width + gap;
+    }
+
+    function maxTranslate() {
+      return Math.max(0, track.scrollWidth - viewport.clientWidth);
+    }
+
+    function render() {
+      track.innerHTML = "";
+
+      cards.forEach(function(item) {
+        track.append(makeCard(item));
+      });
+
+      requestAnimationFrame(function() {
+        currentIndex = Math.max(
+          0,
+          Math.min(currentIndex, maximumIndex())
+        );
+        snapToIndex(false);
+      });
+    }
+
+    function maximumIndex() {
+      const step = stepSize();
+      if (!step) return 0;
+
+      return Math.max(
+        0,
+        Math.round(maxTranslate() / step)
+      );
+    }
+
+    function snapToIndex(animate) {
+      track.style.transition = animate
+        ? "transform .7s cubic-bezier(.22,.61,.36,1)"
+        : "none";
+
+      const x = Math.min(
+        maximumIndex() * stepSize(),
+        currentIndex * stepSize()
+      );
+
+      track.style.transform =
+        "translate3d(" + (-x) + "px,0,0)";
+    }
+
+    function moveTestimonials(direction) {
+      if (dragging || hovering || cards.length < 2) return;
+
+      const max = maximumIndex();
+      if (max === 0) return;
+
+      currentIndex += direction;
+
+      if (currentIndex > max) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = max;
+
+      snapToIndex(true);
+    }
+
+    /* Compatibilidade com os controles e temporizador antigos */
+    window.moveTestimonials = moveTestimonials;
+    window.drawTestimonials = render;
+
+    viewport.addEventListener("pointerenter", function(event) {
+      if (event.pointerType === "mouse") hovering = true;
+    });
+
+    viewport.addEventListener("pointerleave", function(event) {
+      if (event.pointerType === "mouse") hovering = false;
+    });
+
+    viewport.addEventListener("pointerdown", function(event) {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      if (event.target.closest("button,a")) return;
+      if (cards.length < 2) return;
+
+      dragging = true;
+      pointerId = event.pointerId;
+      startX = event.clientX;
+      lastX = event.clientX;
+      lastTime = performance.now();
+      velocity = 0;
+
+      const matrix = new DOMMatrixReadOnly(
+        getComputedStyle(track).transform
+      );
+
+      startTranslate = matrix.m41;
+
+      track.style.transition = "none";
+      viewport.classList.add("is-dragging");
+      viewport.setPointerCapture(pointerId);
+    });
+
+    viewport.addEventListener("pointermove", function(event) {
+      if (!dragging || event.pointerId !== pointerId) return;
+
+      const now = performance.now();
+      const delta = event.clientX - startX;
+      const dt = Math.max(1, now - lastTime);
+
+      velocity = (event.clientX - lastX) / dt;
+      lastX = event.clientX;
+      lastTime = now;
+
+      let position = startTranslate + delta;
+      const min = -maxTranslate();
+
+      if (position > 0) position *= .25;
+      if (position < min) {
+        position = min + (position - min) * .25;
+      }
+
+      track.style.transform =
+        "translate3d(" + position + "px,0,0)";
+
+      if (Math.abs(delta) > 4) event.preventDefault();
+    });
+
+    function finishDrag(event) {
+      if (!dragging) return;
+      if (event && event.pointerId !== pointerId) return;
+
+      const endX = event ? event.clientX : lastX;
+      const delta = endX - startX;
+
+      const projected =
+        startTranslate + delta + velocity * 190;
+
+      const step = stepSize();
+
+      currentIndex = Math.max(
+        0,
+        Math.min(
+          maximumIndex(),
+          Math.round(-projected / step)
+        )
+      );
+
+      dragging = false;
+      pointerId = null;
+
+      viewport.classList.remove("is-dragging");
+      snapToIndex(true);
+    }
+
+    viewport.addEventListener("pointerup", finishDrag);
+    viewport.addEventListener("pointercancel", finishDrag);
+
+    window.addEventListener("resize", function() {
+      if (!dragging) snapToIndex(false);
+    });
+
+    fetch("./testimonials.json")
+      .then(function(response) {
+        if (!response.ok) throw new Error("Erro ao carregar depoimentos");
+        return response.json();
+      })
+      .then(function(data) {
+        cards = Array.isArray(data) ? data : (data.data || []);
+        render();
+      })
+      .catch(function(error) {
+        console.error(error);
+        track.innerHTML = "";
+        const fallback = makeCard({
+          name: "FB Online",
+          description: "Conheça os depoimentos dos alunos."
+        });
+        track.append(fallback);
+      });
+  }
+
+})();
+
+</script>
+<script id="replica-ajustes-r7">
+
+(function(){
+
+  /* CARD SUPER ITA/IME */
+  const promo = document.querySelector(".promo-card");
+
+  if (promo) {
+    const oldLink = promo.querySelector(".promo-action");
+    const destination = oldLink
+      ? oldLink.getAttribute("href")
+      : "https://www.fbonline.com.br/";
+
+    const book = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A3.5 3.5 0 0 1 6.5 2H12v18H6.5A3.5 3.5 0 0 0 3 23V5.5Z"/><path d="M21 5.5A3.5 3.5 0 0 0 17.5 2H12v18h5.5A3.5 3.5 0 0 1 21 23V5.5Z"/></svg>';
+    const video = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3z"/></svg>';
+    const plan = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h7M7 16h4"/></svg>';
+    const paper = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h8"/></svg>';
+    const bag = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>';
+
+    promo.innerHTML = `
+      <div class="promo-top">
+        <div class="promo-brandline">
+          <span class="promo-tag">SUPER</span>
+          <span class="promo-discount-badge"><b>5%</b><small>OFF</small></span>
+        </div>
+        <div class="promo-wordmark">
+          ITA/IME
+          <span>2027</span>
+        </div>
+      </div>
+
+      <ul class="promo-list">
+        <li>${book}<span>Kit com <b>8 apostilas</b> impressas</span></li>
+        <li>${video}<span><b>42 aulas ao vivo</b> por semana</span></li>
+        <li>${plan}<span><b>Planos de estudos</b> personalizados</span></li>
+        <li>${paper}<span><b>8 correções</b> de redações</span></li>
+        <li><span style="font-size:18px;width:16px;text-align:center">→</span><span>E muito mais...</span></li>
+      </ul>
+
+      <div>
+        <div class="promo-pricebox">
+          <span class="promo-old">De <s>R$3.998,04</s> por até</span>
+          <span class="promo-installments">12x</span>
+          <strong class="promo-amount">R$316,51</strong>
+          <span class="promo-cash">R$3.798,14 à vista</span>
+        </div>
+        <a class="promo-action" href="${destination}" target="_blank" rel="noopener noreferrer">
+          Adquira Agora ${bag}
+        </a>
+      </div>`;
+  }
+
+  /* RESTAURA A POSIÇÃO E O HOVER DOS CARDS */
+  document.querySelectorAll(".course-card").forEach(card => {
+    if (!card.querySelector(".course-card-shade")) {
+      const dark = document.createElement("div");
+      dark.className = "course-card-shade";
+      card.prepend(dark);
+    }
+
+    if (!card.querySelector(".course-card-hover-shade")) {
+      const green = document.createElement("div");
+      green.className = "course-card-hover-shade";
+      card.insertBefore(green, card.querySelector(".course-card-content"));
+    }
+
+    if (!card.querySelector(".course-card-hover-label")) {
+      const label = document.createElement("div");
+      label.className = "course-card-hover-label";
+      label.textContent = "Clique e Conheça o Curso";
+      card.append(label);
+    }
+  });
+
+  /* CARROSSEL DOS PROFESSORES */
+  const teacherCard = document.querySelector(
+    ".feature-bottom .feature-card:last-child"
+  );
+
+  const teachers = [
+    ["Alexandre Moura","alexandre-moura.png"],
+    ["Ricardo Jorge","ricardo-jorge.png"],
+    ["Milton","milton.png"],
+    ["Victor Allan","victor-allan.png"],
+    ["Arilo Pinho","arilo-pinho.png"],
+    ["Nilton Sousa","nilton-sousa.png"],
+    ["Fabricio Maia","fabricio-maia.png"],
+    ["Roberto Ricelly","roberto-ricelly.png"],
+    ["Rafael Moreira","rafael-moreira.png"],
+    ["Tom Dantas","tom-dantas.png"]
+  ];
+
+  if (teacherCard) {
+    let carousel = teacherCard.querySelector(".teacher-row");
+
+    if (!carousel) {
+      carousel = document.createElement("div");
+      carousel.className = "teacher-row";
+      teacherCard.append(carousel);
+    }
+
+    carousel.className = "teacher-row teacher-carousel";
+    carousel.innerHTML = "";
+
+    const track = document.createElement("div");
+    track.className = "teacher-marquee-track";
+
+    function createGroup() {
+      const group = document.createElement("div");
+      group.className = "teacher-marquee-group";
+
+      teachers.forEach(([name,file]) => {
+        const image = document.createElement("img");
+        image.src =
+          "https://www.fbonline.com.br/_vercel/image?q=100&url=%2Fimages%2Fprofessors%2F"
+          + encodeURIComponent(file)
+          + "&w=320";
+
+        image.alt = name;
+        image.title = name;
+        image.loading = "eager";
+        image.onerror = function() {
+          this.style.visibility = "hidden";
+        };
+
+        group.append(image);
+      });
+
+      return group;
+    }
+
+    track.append(createGroup(), createGroup());
+    carousel.append(track);
+  }
+
+  /* ÍCONES DA ÁREA DE RESULTADOS */
+  const metricIcons = [
+    /* Escudo com verificação */
+    `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path class="icon-fill" d="M24 3 41 9v12c0 11-7 19-17 24C14 40 7 32 7 21V9L24 3Z"/>
+      <path class="icon-dark-stroke" d="m16 23 5 5 11-12"/>
+    </svg>`,
+
+    /* Coroa de louros */
+    `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <g class="icon-stroke">
+        <path d="M24 42C12 34 8 23 9 9"/>
+        <path d="M24 42c12-8 16-19 15-33"/>
+      </g>
+      <g class="icon-fill">
+        <path d="M10 13c-5-1-7-4-7-8 6 0 9 3 10 8Z"/>
+        <path d="M12 21c-5 0-8-3-9-7 6-1 10 1 12 6Z"/>
+        <path d="M16 29c-5 1-9-1-11-5 5-2 10-1 14 3Z"/>
+        <path d="M21 36c-4 2-9 1-12-2 4-3 9-4 14-1Z"/>
+        <path d="M38 13c5-1 7-4 7-8-6 0-9 3-10 8Z"/>
+        <path d="M36 21c5 0 8-3 9-7-6-1-10 1-12 6Z"/>
+        <path d="M32 29c5 1 9-1 11-5-5-2-10-1-14 3Z"/>
+        <path d="M27 36c4 2 9 1 12-2-4-3-9-4-14-1Z"/>
+      </g>
+    </svg>`,
+
+    /* Estrela */
+    `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path class="icon-fill" d="m24 3 6.4 13 14.3 2.1-10.4 10.1 2.5 14.3L24 35.7l-12.8 6.8 2.5-14.3L3.3 18.1l14.3-2.1L24 3Z"/>
+    </svg>`,
+
+    /* Medalha */
+    `<svg viewBox="0 0 48 48" aria-hidden="true">
+      <path class="icon-fill" d="m13 4 11 4 11-4-2 18H15L13 4Z"/>
+      <circle class="icon-fill" cx="24" cy="26" r="13"/>
+      <path class="icon-dark-stroke" d="m18 26 4 4 8-9"/>
+    </svg>`
+  ];
+
+  document.querySelectorAll(".metric-icon").forEach((icon,index) => {
+    if (metricIcons[index]) {
+      icon.innerHTML = metricIcons[index];
+    }
+  });
+
+  /* ÍCONES INTERNOS DOS CARDS DO ECOSSISTEMA */
+  const statIcons = [
+    `<svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2 21 5v6c0 5-3.8 9-9 11-5.2-2-9-6-9-11V5l9-3Z"/>
+      <path d="m8 12 3 3 5-6"/>
+    </svg>`,
+    `<svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21C5 16 3 9 4 3"/>
+      <path d="M12 21c7-5 9-12 8-18"/>
+      <path d="M4 7 2 3c4 0 6 2 6 5"/>
+      <path d="M5 13 2 10c4-1 7 1 8 4"/>
+      <path d="M20 7 22 3c-4 0-6 2-6 5"/>
+      <path d="m19 13 3-3c-4-1-7 1-8 4"/>
+    </svg>`
+  ];
+
+  document.querySelectorAll(".feature-stat-icon").forEach((icon,index) => {
+    if (statIcons[index]) {
+      icon.innerHTML = statIcons[index];
+    }
+  });
+
+})();
+
+</script>
+</body>
+</html>

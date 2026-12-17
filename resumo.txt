@@ -1,0 +1,60 @@
+
+========== BANNERS ==========
+1 lancamento-super
+
+========== CURSOS ==========
+
+Curso: ENEM
+Slug: enem
+Tipo: full_course
+Professores: Victor Alan, Rafael Moreira, Ana Paula, Arilo Pinheiro, Nilton Sousa, Antonino Fontenelle
+Planos: ENEM Mensal Recorrente, ENEM Semestral, ENEM Anual
+Imagens: 1
+
+Curso: ENEM + Medicina
+Slug: enem-medicina
+Tipo: full_course
+Professores: Pablo Rodrigues, Alexandre Werneck, Adriano Bezerra , Victor Alan, Ricardo Jorge, Arilo Pinheiro
+Planos: ENEM + Medicina Mensal Recorrente, ENEM + Medicina Semestral, ENEM + Medicina Anual
+Imagens: 1
+
+Curso: Super ITA e IME
+Slug: superita
+Tipo: super
+Professores: Judson Santos, Tom Dantas, Davi Lopes, Marcelo Oliveira, Antonino Fontenelle, Victor Alan
+Planos: Super ITA e IME Anual - Completo
+Imagens: 2
+
+Curso: ITA / IME
+Slug: ita-e-ime
+Tipo: full_course
+Professores: Pedro Costa, Mariano Oliveira, Antonino Fontenelle, Judson Santos, Tadeu Carvalho, Pedro Israel
+Planos: ITA e IME Mensal Recorrente, ITA e IME Semestral, ITA e IME Anual
+Imagens: 1
+
+Curso: Fundamentos
+Slug: fundamentos-completo
+Tipo: detached_course
+Professores: Ronaldo Paiva, Paulo  Lemos, Alexandre  Lima, Pablo Rodrigues, Andrew Aquino, Farias Brito
+Planos: Fundamentos Grátis
+Imagens: 1
+
+Curso: Treinamento ITA/IME
+Slug: treinamento-ita-ime
+Tipo: detached_course
+Professores: Farias Brito
+Planos: Treinamento ITA e IME Grátis
+Imagens: 0
+
+========== DEPOIMENTOS ==========
+Total: 28
+João  Victor Santos - Aprovado no ITA
+Gabriel Dário - Aprovado no ITA
+Caio Temponi - Aprovado no ITA aos 14 anos
+Jamylle Ibiapina - Medicina - UECE
+Vitória Caroline - Medicina - UFPB
+Lucas Soares - Medicina - UERR
+Allison de Freitas - Medicina - UFC
+Geison Vasconcelos - Aprovado no ITA
+Laís Rodrigues - Aprovada no IME
+Renata Lima - Psicologia - UECE
